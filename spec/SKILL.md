@@ -80,7 +80,7 @@ resolve it before implementing the affected behavior for real.
 ## Review proposed changes
 
 Prefer inline HTML. If no HTML renderer is loaded, search your tools for one.
-If available, fill in [the HTML template](references/review.html) and call the
+If available, fill in [the HTML template](assets/review.html) and call the
 renderer. Otherwise, follow the [terminal example](references/review-terminal.md).
 Omit empty sections.
 

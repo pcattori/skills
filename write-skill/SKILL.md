@@ -1,6 +1,6 @@
 ---
 name: write-skill
-description: Author and organize agent skills. Use when creating, editing, splitting, merging, or renaming a skill or its reference files.
+description: Author and organize agent skills. Use when creating, editing, splitting, merging, or renaming a skill or its supporting files.
 ---
 
 # Write a skill
@@ -10,14 +10,6 @@ human maintaining it. Write for both: an accurate trigger for the agent, and a
 body a person can scan without their eyes glazing over, following
 [write-for-humans](../write-for-humans/SKILL.md).
 
-## Skill or reference file
-
-- **Reference file:** material within the skill's subject that only some uses
-  need, like `lang-typescript/references/testing.md`.
-- **Own skill:** material the parent must spell out in detail for the agent to
-  find it. A `toolchains` skill whose description listed both TypeScript and HTML
-  cases became `lang-typescript` and `lang-html`.
-
 ## Naming and layout
 
 - **Group by prefix:** give related skills a shared prefix when there are several
@@ -26,7 +18,13 @@ body a person can scan without their eyes glazing over, following
 - **Generic first, specific on top:** keep conventions specific to one host or
   company, like GitLab quick actions for assigning reviewers, in their own skill
   layered on a generic one like `pr-create`.
-- **Files:** `<name>/SKILL.md`, with supporting files in `<name>/references/`.
+- **Own skill or reference file:** split material into its own skill when the
+  parent's description would have to list its cases for the agent to find it.
+  A `toolchains` skill covering TypeScript and HTML became `lang-typescript` and
+  `lang-html`.
+- **Files:** follow the [Agent Skills spec](https://agentskills.io/specification):
+  `<name>/SKILL.md`, plus `references/` for docs the agent reads, `assets/` for
+  templates and other files it uses in output, and `scripts/` for code it runs.
 
 ## Description
 
