@@ -25,7 +25,7 @@ code, fixing review findings, or carrying out an agreed design. Approving a code
 change doesn't approve the spec edits that go with it.
 
 If you can't ask the user, as a subagent or delegate, don't edit the spec.
-Return the proposed changes in the [terminal format](references/review-terminal.md)
+Return the proposed changes in the [Markdown format](references/review.md)
 so they can be presented for approval.
 
 ## Keep the spec current
@@ -81,7 +81,7 @@ resolve it before implementing the affected behavior for real.
 
 Prefer inline HTML. If no HTML renderer is loaded, search your tools for one.
 If available, fill in [the HTML template](assets/review.html) and call the
-renderer. Otherwise, follow the [terminal example](references/review-terminal.md).
+renderer. Otherwise, follow the [Markdown example](references/review.md).
 Omit empty sections.
 
 Label each change. Use the actual glossary term or capability heading when

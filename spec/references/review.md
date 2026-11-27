@@ -1,4 +1,4 @@
-# Terminal spec review
+# Markdown spec review
 
 ````markdown
 **Glossary**
