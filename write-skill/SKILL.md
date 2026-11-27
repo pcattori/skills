@@ -42,8 +42,9 @@ like attribution to an everyday task.
 ## Body
 
 - **Only what changes behavior:** cut instructions the agent would follow anyway.
-- **Tools by role:** name tools generically ("the harness's question tool"). When
-  a skill needs a specific harness tool, say what to do when it's unavailable.
+- **Capabilities, not products:** name what the agent needs ("inline HTML", "the
+  question tool") and what to do without it, not the product or tool that
+  provides it. Products should document their own tools.
 - **Autonomy needs limits:** a skill that lets the agent act on its own states
   what the request authorizes, when to ask, and how it ends.
 

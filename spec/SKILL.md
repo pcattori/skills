@@ -79,10 +79,10 @@ resolve it before implementing the affected behavior for real.
 
 ## Review proposed changes
 
-Prefer inline HTML. If the renderer isn't already loaded, search the harness's
-tools for it (`html_render` in T3 Code) before falling back. If available, fill in
-[the HTML template](references/review.html) and call the renderer. Otherwise,
-follow the [terminal example](references/review-terminal.md). Omit empty sections.
+Prefer inline HTML. If no HTML renderer is loaded, search your tools for one.
+If available, fill in [the HTML template](references/review.html) and call the
+renderer. Otherwise, follow the [terminal example](references/review-terminal.md).
+Omit empty sections.
 
 Label each change. Use the actual glossary term or capability heading when
 changing one; use a short review-only label for individual behavior rules.

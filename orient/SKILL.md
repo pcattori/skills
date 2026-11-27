@@ -52,12 +52,11 @@ Rules for glosses:
 
 ## Presentation
 
-- **Inline HTML (such as T3 Code):** render each step as an HTML page where
-  glossed terms open a popover on hover, focus, or tap. Start from
+- **Inline HTML:** render each step as an HTML page where glossed terms open a
+  popover on hover, focus, or tap. Start from
   [template.html](references/template.html), write the page to
-  `/tmp/orient/<topic>-step-<n>.html`, and show it with the host's HTML
-  rendering tools. Don't repeat the step in Markdown; reply with the line naming
-  the next step.
+  `/tmp/orient/<topic>-step-<n>.html`, and render it inline. Don't repeat the
+  step in Markdown; reply with the line naming the next step.
 - **Markdown only:** put the gloss in parentheses after the term at its first
   use, and link the term to its docs. Don't use link titles as tooltips: few
   renderers show them, and they can't hold a link.

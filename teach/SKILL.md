@@ -35,11 +35,11 @@ relevant concept comes up.
 Use placeholders that preserve real-world structure, such as `example.com`
 for hostnames.
 
-When the host supports inline HTML rendering (such as T3 Code), use it
-when a visualization, interaction, or animation makes the current conceptual
-move clearer than prose or a static diagram. Read the
-[lang-html skill](../lang-html/SKILL.md) for tool choices and show the result
-inline using the host's rendering tools. Keep it focused on the current lesson step.
+Use inline HTML when a visualization, interaction, or animation makes the
+current step clearer than prose or a static diagram. If no HTML renderer is
+loaded, search your tools for one; without one, use a diagram. Read the
+[lang-html skill](../lang-html/SKILL.md) for library choices. Keep it focused on
+the current lesson step.
 
 Use diagrams when they clarify relationships, flows, or memory layout.
 

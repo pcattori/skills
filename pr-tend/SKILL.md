@@ -21,16 +21,17 @@ Identify the repository host, PR, source branch, and target branch. Read applica
 repository and organization instructions for review bots, checks, and conventions.
 Use the host's CLI to inspect the PR: `gh` for GitHub, `glab` for GitLab.
 
-This workflow currently requires T3 Code's `watch_pull_request` and
-`unwatch_pull_request` tools. Discover them and confirm support for the PR's host.
-If monitoring is unavailable, report the limitation rather than promise unattended
+This workflow requires a PR watch you can stop, which wakes you when a check
+fails, the required checks pass, someone comments or reviews, or the branch
+conflicts. Search your tools for one that supports the PR's repository host. If
+monitoring is unavailable, report the limitation rather than promise unattended
 follow-through or substitute a polling script.
 
-Reuse the task's worktree and branch, normally already created by T3 Code.
-Preserve unrelated changes and other contributors' work. A PR-tending request
-authorizes scoped fixes, relevant verification, commits, pushes, rebasing this
-task's branch with `--force-with-lease`, and purposeful review replies. For
-anything beyond that, follow [Asking the user](#asking-the-user).
+Work on the PR's source branch, in the task's worktree if it has one. Preserve
+unrelated changes and other contributors' work. A PR-tending request authorizes
+scoped fixes, relevant verification, commits, pushes, rebasing this task's
+branch with `--force-with-lease`, and purposeful review replies. For anything
+beyond that, follow [Asking the user](#asking-the-user).
 
 ## Waiting
 
@@ -38,22 +39,20 @@ Never write your own watcher, polling loop, or `sleep` loop. Use one watcher per
 PR.
 
 Handle the existing checks and comments first. Check readiness before waiting.
-If work is still pending, call `watch_pull_request` and end your turn. T3 Code
-wakes you with a message when a check fails, the required checks pass, someone
-comments or reviews, or the branch conflicts.
+If work is still pending, watch the PR and end your turn.
 
 - **Only the thread that owns the PR watches it.** If you are a delegated child
-  task, never call `watch_pull_request`. The parent owns the PR. Report findings
-  to the parent instead.
+  task, never watch the PR. The parent owns the PR. Report findings to the parent
+  instead.
 - **A wake is news, not a readiness decision.** Inspect the latest revision and
   apply the [readiness gate](#readiness-gate) yourself. The watch stays active after each
   wake; do not register it again unless it stopped.
 - **Stay quiet while waiting.** When an event needs no action and the PR is not
   ready, end your turn without a message. Never post or say "still waiting".
-- **Unwatch when you hand off.** A watched thread stays in Working and out of the
-  user's inbox. When you stop (any [outcome](#outcomes), or asking the user a
-  question), call `unwatch_pull_request` first. A merge or close ends the watch
-  on its own.
+- **Unwatch when you hand off.** A watched thread looks busy, so the user won't
+  see that it's waiting on them. When you stop (any [outcome](#outcomes), or
+  asking the user a question), stop the watch first. A merge or close ends the
+  watch on its own.
 
 If watching a GitHub PR stops because it cannot be read, consult
 [GitHub watcher recovery](references/github-rate-limits.md) before retrying.

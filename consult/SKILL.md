@@ -16,10 +16,10 @@ Reviewers only read and report. Consult changes nothing and ends with one
 - **Named:** exactly the models the user names, like `consult neon opus`, at
   high reasoning effort unless the user says otherwise.
 
-Start them in parallel with the harness's subagent tool. In T3 Code, resolve
-current model IDs and reasoning settings through `orchestrator_capabilities`,
-then start them with `delegate_task`. If a reviewer is unavailable or fails,
-say so; don't retry or substitute another.
+Start them in parallel with a subagent tool that can run other providers'
+models, taking current model IDs and reasoning settings from your tools, not
+memory. Without one, use your own subagent tool for the models it offers. If a
+reviewer is unavailable or fails, say so; don't retry or substitute another.
 
 ## Before you start
 
