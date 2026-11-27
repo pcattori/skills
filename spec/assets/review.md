@@ -1,6 +1,3 @@
-# Markdown spec review
-
-````markdown
 **Glossary**
 
 1. ```diff
@@ -29,4 +26,3 @@
    + Claims can't be transferred
      _Until:_ the Transfer a claim capability is specified.
    ```
-````
