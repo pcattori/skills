@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Use before any edit to spec/*.md, when refining domain terminology, writing or reviewing a behavioral specification, changing terminology or behavior while prototyping, or implementing against an existing spec.
+description: Use when the user says 'spec', before any edit to spec/*.md, when refining domain terminology, developing or reviewing a behavioral specification, changing terminology or behavior while prototyping, or implementing against an existing spec.
 ---
 
 # Spec
@@ -28,9 +28,19 @@ If you can't ask the user, as a subagent or delegate, don't edit the spec.
 Return the proposed changes using the [Markdown template](assets/review.md)
 so they can be presented for approval.
 
+## Review spec changes during design
+
+Read the existing spec at the start of a design discussion. Use its glossary
+and behavior to challenge assumptions and check for concrete spec changes as
+the discussion progresses, including distinctions worth naming.
+
+When changes are ready, present them separately in the
+[review format](#review-proposed-changes). Wait for approval and record the
+approved changes before asking further design questions.
+
 ## Keep the spec current
 
-Keep using this skill after `align` ends. Before acting on prototype or
+Before acting on prototype or
 implementation feedback, check the relevant glossary entries and behavior rules.
 Surface proposed spec changes in the same turn: is “Surprises” a canonical
 rename or just a screen label? Call out behavior changes separately. Leave
