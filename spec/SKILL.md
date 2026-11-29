@@ -25,8 +25,8 @@ code, fixing review findings, or carrying out an agreed design. Approving a code
 change doesn't approve the spec edits that go with it.
 
 If you can't ask the user, as a subagent or delegate, don't edit the spec.
-Return the proposed changes using the [Markdown template](assets/review.md)
-so they can be presented for approval.
+Return the proposed changes in the [review format](#review-proposed-changes),
+using Markdown instead of HTML, so they can be presented for approval.
 
 ## Review spec changes during design
 
@@ -89,27 +89,17 @@ resolve it before implementing the affected behavior for real.
 
 ## Review proposed changes
 
-Prefer inline HTML. If no HTML renderer is loaded, search your tools for one.
-If available, fill in [the HTML template](assets/review.html) and call the
-renderer. Otherwise, fill in the [Markdown template](assets/review.md).
-Group changes by spec file, omit empty sections, and number decisions across
-files so the user can approve them by number. Label each decision with the actual
-glossary term or capability heading when changing one, or a short review-only
-label for an individual behavior rule. Don't write review labels into the spec.
+- **Organize the review.** Group proposed changes by spec file, omit empty
+  sections, and number items continuously across files so the user can approve
+  by number.
+- **Show the exact edits.** Use [display-diff](../display-diff/SKILL.md) to
+  render the exact text changes for each item, then present the items together.
+- **Label each item.** Use the actual glossary term or capability heading when
+  changing one, or a short review-only label for an individual behavior rule.
 
-Choose a diff layout for each decision:
-
-- **Whole addition or deletion:** Show the full entry once, on `+` or `−` rows.
-- **Small wording change:** Use an inline word diff. Show shared text once and
-  mark only the removed and added spans.
-- **Substantial rewrite:** Stack the old `−` rows above the new `+` rows so each
-  version can be read on its own. Highlight only the changed spans within the
-  rows when supported. Use stacked rows whenever the inline version makes
-  either version hard to read.
-
-Add **Why** only to an existing behavior edit that needs a sentence of context.
-Put it below the diff, outside the proposed wording. Put requirements in the
-proposed rule or example.
+Add **Why** below the diff only for an existing behavior edit that needs a
+sentence of context. Keep labels and **Why** out of the proposed file text.
+Put requirements in the proposed rule or example, not in **Why**.
 
 ## Write the spec
 
