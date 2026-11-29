@@ -1,28 +1,34 @@
-**Glossary**
+<!-- Replace examples with exact spec text. Omit empty sections and number
+     across files. Use [-old-] and {+new+} for inline edits. Use diff fences for
+     whole entries and before/after rows; don't add inline markers to those rows. -->
 
-1. ```diff
-   + Claim
-     A reservation that signals intent to give a wishlist item.
-   ```
+**`spec/glossary.md`**
 
-**Behavior**
-
-2. ```diff
-   - Restrict who can leave
-     Only the event organizer can leave an event.
-   ```
-3. **Claim visibility**
+1. **Quantity**
 
    ```diff
-   - Recipients see who claimed an item for an event as soon as it’s claimed.
-   + Recipients see who claimed an item for an event after the event ends.
+   +**Quantity**: A positive whole number of units of a wishlist item.
    ```
 
-   **Why:** This keeps the gift a surprise while helping with thank-you notes.
+2. **Wishlist item**
 
-**Scope**
+   ```text
+   **Wishlist item**: An entry on a person’s wishlist, with a required title, an optional description, [-and -]an optional link{+, and a requested quantity+}.
+   ```
 
-4. ```diff
-   + Claims can't be transferred
-     _Until:_ the Transfer a claim capability is specified.
+**`spec/behavior.md`**
+
+3. **Visibility after removal**
+
+   ```diff
+   -- **Removing a claimed item hides it from the wishlist owner, but other shoppers can still see it.**
+   +- **Removing a claimed item hides it from everyone except shoppers with an existing claim. They can keep, reduce, or release their claims, but no one can start or increase a claim.**
+   ```
+
+   **Why:** Removing an item should take unclaimed units off the table without canceling existing reservations.
+
+4. **One claim per item**
+
+   ```diff
+   -- **Each item can have at most one claim.**
    ```

@@ -92,14 +92,24 @@ resolve it before implementing the affected behavior for real.
 Prefer inline HTML. If no HTML renderer is loaded, search your tools for one.
 If available, fill in [the HTML template](assets/review.html) and call the
 renderer. Otherwise, fill in the [Markdown template](assets/review.md).
-Omit empty sections.
+Group changes by spec file, omit empty sections, and number decisions across
+files so the user can approve them by number. Label each decision with the actual
+glossary term or capability heading when changing one, or a short review-only
+label for an individual behavior rule. Don't write review labels into the spec.
 
-Label each change. Use the actual glossary term or capability heading when
-changing one; use a short review-only label for individual behavior rules.
-Don't write those review labels into the spec.
+Choose a diff layout for each decision:
+
+- **Whole addition or deletion:** Show the full entry once, on `+` or `−` rows.
+- **Small wording change:** Use an inline word diff. Show shared text once and
+  mark only the removed and added spans.
+- **Substantial rewrite:** Stack the old `−` rows above the new `+` rows so each
+  version can be read on its own. Highlight only the changed spans within the
+  rows when supported. Use stacked rows whenever the inline version makes
+  either version hard to read.
 
 Add **Why** only to an existing behavior edit that needs a sentence of context.
-It stays in the review; put requirements in the proposed rule or example.
+Put it below the diff, outside the proposed wording. Put requirements in the
+proposed rule or example.
 
 ## Write the spec
 

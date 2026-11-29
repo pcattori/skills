@@ -1,43 +1,71 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spec review</title>
 <style>
-  body { margin: 0; line-height: 1.55; }
-  h2 { font-size: 1rem; margin: 12px 0 4px; }
+  body { margin: 0; line-height: 1.5; }
+  h2 { margin: 0 0 8px; font: 600 13px var(--font-mono, monospace); color: var(--muted-foreground, var(--foreground)); }
+  section + section { margin-top: 18px; }
   ol { margin: 0; padding-inline-start: 1.6em; }
-  li { padding-inline-start: .2em; margin: 5px 0 10px; }
-  ins, del { padding: .07em .25em; border-radius: .24em; text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  ins { background: color-mix(in srgb, var(--success) 19%, transparent); border-bottom: 2px solid var(--success); }
-  del { background: color-mix(in srgb, var(--destructive) 19%, transparent); border-bottom: 2px dashed var(--destructive); }
-  .mark { font-weight: 700; margin-inline-end: .28em; }
-  .why { font-size: .9em; margin: .65em 0 0; padding-inline-start: .65em; border-inline-start: 2px solid var(--border); color: var(--muted-foreground, var(--foreground)); }
+  li + li { margin-top: 12px; }
+  h3 { margin: 0 0 4px; font-size: 13px; }
+  .patch { overflow: hidden; border-radius: var(--radius); }
+  .row { display: grid; grid-template-columns: 1.3em minmax(0, 1fr); padding: 7px 10px; background: var(--code-background); font: 13px/1.65 var(--font-mono, monospace); }
+  .row code { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .add, ins { --tone: var(--success); }
+  .remove, del { --tone: var(--destructive); }
+  .add, .remove { background: color-mix(in srgb, var(--tone) 11%, var(--code-background)); }
+  .sign { color: var(--tone, var(--muted-foreground, var(--foreground))); font-weight: 700; }
+  ins, del { background: color-mix(in srgb, var(--tone) 31%, transparent); border-radius: 2px; text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .inline ins, .inline del { padding: 1px 3px; }
+  .inline ins { border-bottom: 1px solid var(--tone); }
+  .inline del { border-bottom: 1px dashed var(--tone); }
+  .mark { margin-inline-end: .25em; }
+  .why { margin: 6px 0 0; font-size: .9em; color: var(--muted-foreground, var(--foreground)); }
 </style>
 <body>
-<!-- Replace the example items with HTML-escaped spec text. Omit empty sections
-     and set each later list's start to one past the last number above it.
-     For a whole addition or deletion, highlight only the bold term or rule
-     label. Keep the full definition or rule text plain. For edits, put the
-     bold label before the inline diff and highlight only changed phrases. -->
-<h2>Glossary</h2>
-<ol>
-  <li><ins><span class="mark" aria-hidden="true">+</span><strong>Claim</strong></ins>: A reservation that signals a giver intends to give a wishlist item.</li>
-</ol>
-
-<h2>Behavior</h2>
-<ol start="2">
-  <li><del><span class="mark" aria-hidden="true">−</span><strong>Restrict who can leave</strong></del>: Only the event organizer can leave an event.</li>
-  <li>
-    <strong>Claim visibility</strong>: Recipients can see who claimed an item for an event
-    <del><span class="mark" aria-hidden="true">−</span>as soon as it’s claimed</del>
-    <ins><span class="mark" aria-hidden="true">+</span>after the event ends</ins>.
-    <p class="why"><strong>Why:</strong> This keeps the gift a surprise and still helps recipients write thank-you notes.</p>
-  </li>
-</ol>
-
-<h2>Scope</h2>
-<ol start="4">
-  <li><ins><span class="mark" aria-hidden="true">+</span><strong>Claims can’t be transferred</strong></ins>: <em>Until:</em> the Transfer a claim capability is specified.</li>
-</ol>
+<main>
+<!-- Replace examples with exact, HTML-escaped spec text, including Markdown
+     punctuation. Omit empty sections and continue numbering with ol start.
+     Repeat rows for multiline entries, putting all old rows before new rows.
+     Signs, labels, and Why are review annotations, not spec text. -->
+<section>
+  <h2>spec/glossary.md</h2>
+  <ol>
+    <li>
+      <h3>Quantity</h3>
+      <div class="patch">
+        <div class="row add"><span class="sign" aria-label="Added">+</span><code>**Quantity**: A positive whole number of units of a wishlist item.</code></div>
+      </div>
+    </li>
+    <li>
+      <h3>Wishlist item</h3>
+      <div class="patch">
+        <div class="row inline"><span class="sign" aria-label="Modified">~</span><code>**Wishlist item**: An entry on a person’s wishlist, with a required title, an optional description, <del><b class="mark" aria-hidden="true">−</b>and </del>an optional link<ins><b class="mark" aria-hidden="true">+</b>, and a requested quantity</ins>.</code></div>
+      </div>
+    </li>
+  </ol>
+</section>
+<section>
+  <h2>spec/behavior.md</h2>
+  <ol start="3">
+    <li>
+      <h3>Visibility after removal</h3>
+      <div class="patch">
+        <div class="row remove"><span class="sign" aria-label="Removed">−</span><code>- **Removing a claimed item hides it from <del>the wishlist owner, but other shoppers can still see it.</del>**</code></div>
+        <div class="row add"><span class="sign" aria-label="Added">+</span><code>- **Removing a claimed item hides it from <ins>everyone except shoppers with an existing claim. They can keep, reduce, or release their claims, but no one can start or increase a claim.</ins>**</code></div>
+      </div>
+      <p class="why"><strong>Why:</strong> Removing an item should take unclaimed units off the table without canceling existing reservations.</p>
+    </li>
+    <li>
+      <h3>One claim per item</h3>
+      <div class="patch">
+        <div class="row remove"><span class="sign" aria-label="Removed">−</span><code>- **Each item can have at most one claim.**</code></div>
+      </div>
+    </li>
+  </ol>
+</section>
+</main>
 </body>
 </html>
