@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check relative links and #anchors across skills.
 
-Usage: check-links.py [skills-dir]  (defaults to the directory holding write-skill)
+Usage: check-links.py [skills-dir]  (defaults to the directory holding skill-write)
 Exits 1 and prints each broken link when any are found.
 """
 

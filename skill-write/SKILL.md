@@ -1,5 +1,5 @@
 ---
-name: write-skill
+name: skill-write
 description: Author and organize agent skills. Use when creating, editing, splitting, merging, or renaming a skill or its supporting files.
 ---
 
@@ -13,7 +13,7 @@ body a person can scan without their eyes glazing over, following
 ## Naming and layout
 
 - **Group by prefix:** give related skills a shared prefix when there are several
-  in one domain (`pr-`, `lang-`, `write-`). Name each after the word you'd
+  in one domain (`pr-`, `lang-`, `skill-`). Name each after the word you'd
   actually type to ask for it.
 - **Generic first, specific on top:** keep conventions specific to one host or
   company, like GitLab quick actions for assigning reviewers, in their own skill
