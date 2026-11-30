@@ -2,7 +2,7 @@
 
 | Skill                                     | Adapted from                                                                                                         | What it does                                                        |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| [`align`](align/)                         | [`mattpocock/grilling-with-docs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs) | Runs a decision interview for a plan, design, or idea              |
+| [`align`](align/)                         | [`mattpocock/grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)                 | Runs a decision interview for a plan, design, or idea              |
 | [`consult`](consult/)                     | [`tstack/council`](https://github.com/t3dotgg/tstack/tree/main/skills/council)                                       | Gets independent review from other models                           |
 | [`display-diff`](display-diff/)           |                                                                                                                      | Renders exact edits as numbered diffs, grouped by file              |
 | [`lang-html`](lang-html/)                 |                                                                                                                      | HTML authoring preferences                                          |
