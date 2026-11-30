@@ -86,22 +86,22 @@ resolve it before implementing the affected behavior for real.
 
 ## Show recorded changes
 
-Use [display-diff](../display-diff/SKILL.md) to show each exact edit beneath a
-header such as `✏️ [glossary.md] › Claim` or
-`✏️ [behavior.md] › Claim a wishlist item — Claim limit`. Link only the filename
-to the actual file. In HTML, leave an 8 px gap after the pencil; in Markdown,
-use a space. This reports an edit already made, not a request for approval.
+Show each recorded edit with [display-diff](../display-diff/SKILL.md), checked
+against the new text. Make one edit per term, rule, or limit. Label it with the
+term, the capability and a short rule label
+(`Claim a wishlist item — Claim limit`), or the limit. This reports an edit
+already made, not a request for approval.
 
 ## Review proposed changes
 
-Show the exact proposed edit with [display-diff](../display-diff/SKILL.md) and
-identify the target file. For multiple edits, present them together, group them
-by file, and number them across files so the user can approve by number. Use
-term names, capability headings, or short rule labels to distinguish items.
+Show proposed edits together with [display-diff](../display-diff/SKILL.md),
+checked against the old text and split and labeled as for
+[recorded changes](#show-recorded-changes). Its numbers run across files, so
+the user can approve by number.
 
-Add **Why** below the diff only for an existing behavior edit that needs a
-sentence of context. Keep labels and **Why** out of the proposed file text.
-Put requirements in the proposed rule or example, not in **Why**.
+Add **Why** after the diffs, by edit number, only for an existing behavior edit
+that needs a sentence of context. Keep labels and **Why** out of the proposed
+file text. Put requirements in the proposed rule or example, not in **Why**.
 
 ## Write the spec
 
