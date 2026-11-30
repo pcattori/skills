@@ -16,27 +16,33 @@ in `spec/behavior.md`, and temporary limits in `spec/scope.md`.
 - **Limit:** a deliberate, temporary gap between the intended contract and what's
   built.
 
-## Every spec edit needs approval
+## Agree on meaning before editing
 
-Before writing to a spec file, show the change in the
-[review format](#review-proposed-changes) and wait for the user to approve it.
-That holds however small the edit or whatever prompted it: syncing the spec with
-code, fixing review findings, or carrying out an agreed design. Approving a code
-change doesn't approve the spec edits that go with it.
+Ask before introducing or changing meaning the user hasn't agreed to. Don't
+infer agreement from terminology the user happens to use, from code, or from
+approval to implement. Typos, formatting, and link fixes that preserve meaning
+don't need separate approval.
+
+During implementation, treat the agreed spec as the baseline. If you need to
+depart from it, explain the mismatch, why the departure is needed, and what
+would change. Ask before changing the spec or implementing the departure. Use
+the [review format](#review-proposed-changes) when proposing exact edits.
 
 If you can't ask the user, as a subagent or delegate, don't edit the spec.
-Return the proposed changes in the [review format](#review-proposed-changes),
-using Markdown instead of HTML, so they can be presented for approval.
+Return proposed edits in the [review format](#review-proposed-changes) using
+Markdown diffs so they can be presented to the user.
 
-## Review spec changes during design
+## Record decisions during design
 
-Read the existing spec at the start of a design discussion. Use its glossary
-and behavior to challenge assumptions and check for concrete spec changes as
-the discussion progresses, including distinctions worth naming.
+Read the existing spec at the start of design. Use it to challenge assumptions
+and identify terms or rules worth recording. Don't prefill the glossary from a
+repo scan.
 
-When changes are ready, present them separately in the
-[review format](#review-proposed-changes). Wait for approval and record the
-approved changes before asking further design questions.
+Record settled decisions promptly. For glossary entries, agree on both the name
+and meaning. Don't ask again to approve the exact wording or add unstated
+defaults, edge cases, or guarantees. Leave open choices in chat. In the same
+reply, [show what you recorded](#show-recorded-changes) before asking the next
+open question.
 
 ## Keep the spec current
 
@@ -72,30 +78,26 @@ resolve it before implementing the affected behavior for real.
   cancellation is possible. Which is right?" Resolve the intended contract with
   the user; current behavior is evidence, not automatically the authority.
 
-- **Propose, then record**
-
-  Don't infer approval from usage. Agree on the name and meaning before adding
-  or revising a glossary entry. Don't prefill the glossary from a repo scan.
-
-  Show the exact proposed changes for approval, individually or as a batch.
-  Record only what the user approves, and do so promptly. Don't add defaults,
-  edge cases, or guarantees. Keep proposals and open questions in chat.
-
 - **Apply approved renames throughout the spec**
 
   An approved canonical rename applies throughout the spec. Search for the old
   term and update every reference to that concept except intentional `_Avoid_`
   entries; ask separately only if meaning or behavior changes.
 
+## Show recorded changes
+
+Use [display-diff](../display-diff/SKILL.md) to show each exact edit beneath a
+header such as `✏️ [glossary.md] › Claim` or
+`✏️ [behavior.md] › Claim a wishlist item — Claim limit`. Link only the filename
+to the actual file. In HTML, leave an 8 px gap after the pencil; in Markdown,
+use a space. This reports an edit already made, not a request for approval.
+
 ## Review proposed changes
 
-- **Organize the review.** Group proposed changes by spec file, omit empty
-  sections, and number items continuously across files so the user can approve
-  by number.
-- **Show the exact edits.** Use [display-diff](../display-diff/SKILL.md) to
-  render the exact text changes for each item, then present the items together.
-- **Label each item.** Use the actual glossary term or capability heading when
-  changing one, or a short review-only label for an individual behavior rule.
+Show the exact proposed edit with [display-diff](../display-diff/SKILL.md) and
+identify the target file. For multiple edits, present them together, group them
+by file, and number them across files so the user can approve by number. Use
+term names, capability headings, or short rule labels to distinguish items.
 
 Add **Why** below the diff only for an existing behavior edit that needs a
 sentence of context. Keep labels and **Why** out of the proposed file text.
@@ -105,7 +107,7 @@ Put requirements in the proposed rule or example, not in **Why**.
 
 Use `spec/` at the package root in a multi-package monorepo, or the repository
 root otherwise. Read any existing spec before proposing changes. Create each
-file only when there's an approved change to record.
+file only when there's an agreed decision to record.
 
 ### Glossary
 
