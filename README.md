@@ -20,4 +20,3 @@
 | [`spec`](spec/)                           | [`mattpocock/domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)    | Defines domain language and behavioral contracts                    |
 | [`teach`](teach/)                         |                                                                                                                      | Teaches a topic interactively, from first principles                |
 | [`write-for-humans`](write-for-humans/)   |                                                                                                                      | Writes Markdown that people can scan                                |
-| [`xstate`](xstate/)                       |                                                                                                                      | Guidance for xstate, state machines, statecharts, and actors        |
