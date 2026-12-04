@@ -3,7 +3,7 @@
 
 Reads a JSON array of edits on stdin, in display order:
 
-  [{"file": "/abs/path/spec/scope.md",
+  [{"file": "/abs/path/spec/limits.md",
     "label": "Private key storage",
     "old": "exact old text, or empty for an addition",
     "new": "exact new text, or empty for a deletion",

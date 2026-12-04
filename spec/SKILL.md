@@ -1,13 +1,15 @@
 ---
 name: spec
-description: Use when the user says 'spec', before any edit to spec/*.md, when refining domain terminology, developing or reviewing a behavioral specification, changing terminology or behavior while prototyping, or implementing against an existing spec.
+description: Use when the user says 'spec', before any edit to spec/*.md, when refining domain terminology, developing or reviewing a behavioral specification, deciding on a limit or tripwire, changing terminology or behavior while prototyping, or implementing against an existing spec.
 ---
 
 # Spec
 
 Actively refine the domain's language and behavior as you design, prototype, and
 implement. Record terms in `spec/glossary.md`, capabilities, rules, and examples
-in `spec/behavior.md`, and temporary limits in `spec/scope.md`.
+in `spec/behavior.md`, and temporary limits in `spec/limits.md`. The spec
+describes the project, not the work in progress: leave out anything that won't
+still be true once that work merges.
 
 - **Term:** a domain concept with a canonical name and precise meaning.
 - **Capability:** a coherent thing a caller can accomplish.
@@ -15,6 +17,8 @@ in `spec/behavior.md`, and temporary limits in `spec/scope.md`.
 - **Example:** concrete preconditions, an action, and its expected outcome.
 - **Limit:** a deliberate, temporary gap between the intended contract and what's
   built.
+- **Tripwire:** a caller-visible limit that fails loudly with its own error,
+  instead of half-handling the case.
 
 ## Agree on meaning before editing
 
@@ -148,19 +152,20 @@ rejections beside the rules they enforce.
   Placing an order with no lines fails with an empty-order error.
 ```
 
-### Scope
+### Limits
 
-In `spec/scope.md`, record each decision to defer or stub something for now.
-Behavior describes the contract you intend to keep. Scope describes where the
+In `spec/limits.md`, record each decision to defer or stub something for now.
+Behavior describes the contract you intend to keep. Limits describe where the
 current build deliberately falls short of it. A restriction you never expect to
 lift is a behavior rule, not a limit.
 
-Give each limit its own bold bullet. Give caller-visible limits an example, as
-you would a rule. Internal stubs need none. When a clear condition lifts the
-limit, end with an `_Until:_` line naming it. Otherwise, leave it out.
+Give each limit its own bold bullet. Make caller-visible limits tripwires, with
+an example showing the error, as you would for a rule. Internal stubs need none.
+When a clear condition lifts the limit, end with an `_Until:_` line naming it.
+Otherwise, leave it out.
 
 ```markdown
-# Scope
+# Limits
 
 - **Only card payments are supported.**
 
@@ -182,5 +187,5 @@ it.
 ## Implementation
 
 When implementing against a spec, read [Implement the spec](references/implement.md)
-for how the glossary maps to domain types and schemas and behavior and scope map
-to tests.
+for how the glossary maps to domain types and schemas, how behavior and limits
+map to tests, and where bug fixes go.
