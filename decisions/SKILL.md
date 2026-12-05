@@ -29,17 +29,17 @@ else in the tier with the same reach:
 
 Write for someone who hasn't read the code.
 
-| Field        | Contents                                                                                      |
-| ------------ | --------------------------------------------------------------------------------------------- |
-| `priority`   | `P0` to `P3`                                                                                  |
-| `status`     | `done` if it's in the work, `declined` for a suggestion you didn't take, `deferred` for later |
-| `raised_by`  | who raised it: `Shaping`, `Implementer`, or the reviewer, such as `Sol` or `cf-ai-reviewer`   |
-| `title`      | 8 words or fewer                                                                              |
-| `summary`    | what was decided, in one or two sentences                                                     |
-| `motivation` | why                                                                                           |
-| `proposal`   | a question that "yes" answers by keeping the decision as it is                                |
-| `evidence`   | optional: references such as `file:line`, a commit, or a test name                            |
-| `supersedes` | optional: the id of the row this one replaces                                                 |
+| Field        | Contents                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------ |
+| `priority`   | `P0` to `P3`                                                                                     |
+| `status`     | `done` if it's in the work, `declined` for a suggestion you didn't take, `deferred` for later    |
+| `raised_by`  | who raised it: `Shaping`, `Implementer`, or the reviewer with any focus, like `Sol (simplicity)` |
+| `title`      | 8 words or fewer                                                                                 |
+| `summary`    | what was decided, in one or two sentences                                                        |
+| `motivation` | why                                                                                              |
+| `proposal`   | a question that "yes" answers by keeping the decision as it is                                   |
+| `evidence`   | optional: references such as `file:line`, a commit, or a test name                               |
+| `supersedes` | optional: the id of the row this one replaces                                                    |
 
 The script adds the id and timestamp, and rejects a malformed row:
 

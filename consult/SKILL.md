@@ -15,6 +15,8 @@ Reviewers only read and report. Consult changes nothing and ends with one
   latest Claude Opus if you run on Sol yourself.
 - **Named:** exactly the models the user names, like `consult neon opus`, at
   high reasoning effort unless the user says otherwise.
+- **Focus:** what follows "on", like `consult sol and neon on simplicity`,
+  applies to every reviewer.
 
 Start them in parallel with a subagent tool that can run other providers'
 models, taking current model IDs and reasoning settings from your tools, not
@@ -35,6 +37,9 @@ reviewer is unavailable or fails, say so; don't retry or substitute another.
 Give each reviewer the request, the relevant context, the repo path, the base,
 and the check results. Tell it:
 
+- **Focus:** any focus, as the user gave it. If it names a skill, load that
+  skill and review the way it says; include the skill's path for reviewers
+  that can't load skills.
 - **Read-only:** don't change any checkout or start subagents.
 - **No approvals:** never request approval or permissions. Work around a
   refused command, or skip it and mark the claim unverified.
@@ -61,7 +66,9 @@ The routing core is solid, but error paths misbehave.
    fix: take only `headers` from options.
 ```
 
-- **Header:** the reviewer and, for a change, a score out of 10.
+- **Header:** the reviewer, with its focus in parentheses if it had one, like
+  `GPT Sol (simplicity)`, and, for a change, a score out of 10. Use the same
+  name wherever the report credits that reviewer.
 - **Summary:** one sentence.
 - **Findings:** most severe first, each with its `file:line` when there is one,
   the failing scenario, and a suggested fix.
