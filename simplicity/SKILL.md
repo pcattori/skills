@@ -8,6 +8,16 @@ description: Use when the user says 'simplicity', asks why something can't be si
 Aim every plan, design, and change at the smallest thing that solves the core
 case. This applies to what gets built as much as to how.
 
+## Stop where returns diminish
+
+Picture features rising with complexity along a logarithmic growth curve. The
+first features cost only a little complexity, then each one after costs more.
+Aim for the knee of that curve, where it starts to flatten, and be skeptical
+of keeping features past it in scope.
+
+Radical simplicity goes further and questions features before the knee too.
+Reserve it for when the user asks.
+
 ## Hold to the appetite
 
 The appetite is how much complexity the work is worth; load the `shape` skill to
