@@ -30,6 +30,9 @@ worth reading.
 
 - **High signal-to-noise:** cut exposition and anything that doesn't change what
   the reader knows or does.
+- **Words the reader knows:** jargon is any term your reader would have to look
+  up. Use the terms they know or this document defines, and say the rest in
+  plain words.
 - **Contrast with examples:** when a rule is about quality, a ❌️/✅ pair teaches
   more than another sentence of rules.
 - **Link, don't copy:** link to the source for facts owned elsewhere, such as

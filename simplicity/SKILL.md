@@ -10,7 +10,7 @@ case. This applies to what gets built as much as to how.
 
 ## Hold to the appetite
 
-The appetite is how much complexity the work is worth; load the shape skill for
+The appetite is how much complexity the work is worth; load the `shape` skill for
 what it covers. When none is stated, assume the smallest that handles the core
 case.
 
@@ -28,7 +28,7 @@ which requirement it serves. If only a hypothetical does, take the simpler path.
 
 Make cases outside the appetite fail loudly with their own error instead of
 supporting them halfway. In a project with a spec, record them as limits; load
-the spec skill for how.
+the `spec` skill for how.
 
 ## Use fewer moving parts
 
