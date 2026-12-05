@@ -12,7 +12,8 @@ Reviewers only read and report. Consult changes nothing and ends with one
 ## Reviewers
 
 - **Default:** one reviewer, the latest GPT Sol at high reasoning effort, or the
-  latest Claude Opus if you run on Sol yourself.
+  latest Claude Opus if you run on Sol yourself. If that model isn't available,
+  use your own model in a fresh subagent.
 - **Named:** exactly the models the user names, like `consult neon opus`, at
   high reasoning effort unless the user says otherwise.
 - **Focus:** what follows "on", like `consult sol and neon on simplicity`,
@@ -84,7 +85,7 @@ that combines them:
 ```markdown
 ## Consult report
 
-*[GPT Sol (7/10)](/tmp/consult-a1b2/gpt-sol.md) · [Claude Opus (8/10)](/tmp/consult-a1b2/claude-opus.md) · ~~Claude Neon~~ (timed out)*
+*[GPT Sol (7/10)](/tmp/consult-a1b2/gpt-sol.md) · [Claude Opus (8/10)](/tmp/consult-a1b2/claude-opus.md) · ~~Gemini Neon~~ (timed out)*
 
 Both reviewers think the routing core is solid. Error paths are the weak spot.
 

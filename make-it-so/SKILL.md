@@ -38,16 +38,16 @@ reason.
 
 ## Review in rounds
 
-1. **Fast rounds:** consult the model family you aren't, Sol if you're Claude
-   or Opus if you're Sol, twice in parallel: once with no particular focus and
-   once with a focus on simplicity.
-2. **Slow rounds:** consult Neon and run the review gates the repo's
-   instructions define, like `cf-ai-reviewer`. Load each gate's skill to weigh
-   its findings.
+1. **Revision:** knock out the obvious issues with one reviewer before
+   involving more. Consult the default reviewer twice in parallel: once with
+   no particular focus and once with a focus on simplicity. Save slower models
+   for critique.
+2. **Critique:** consult the extra reviewers your instructions name, and run
+   the CI review gates they name locally. Load a gate's skill, if it has one,
+   to weigh its findings. Skip this stage if they name none.
 
-Don't let the perfect be the enemy of the good. Move on from a tier after 3 rounds,
-or sooner once a round turns up nothing you fix. A reviewer drops out after a
-round in which you fix none of its findings.
+Don't let the perfect be the enemy of the good. Move on from a stage after 3
+rounds, or sooner once a round turns up nothing you fix.
 
 Decide each finding yourself:
 
