@@ -7,8 +7,8 @@ description: Author and organize agent skills. Use when creating, editing, split
 
 A skill is read by two audiences: the agent deciding whether to load it, and a
 human maintaining it. Write for both: an accurate trigger for the agent, and a
-body a person can scan without their eyes glazing over, following
-[write-for-humans](../write-for-humans/SKILL.md).
+body a person can scan without their eyes glazing over; load the
+`write-for-humans` skill to write it.
 
 ## Naming and layout
 
@@ -31,7 +31,9 @@ body a person can scan without their eyes glazing over, following
 List the distinct cases that should load the skill:
 `Use when <case>, <case>, or <case>.` Give each case once; synonyms for the same
 case add load without adding reach. Include the words you actually speak or type, but
-don't summarize the body.
+don't summarize the body. Cases are what the user asks for, like
+`Use when the user says 'shape'…`; other skills
+[load it by name](#loading-other-skills), not by matching its description.
 
 Open with a subject (`<Subject>. Use when …`) only when the cases don't make it
 obvious, such as a skill named after a project, or one that adds a convention
@@ -55,12 +57,11 @@ what matters most to its task.
 Spend the skill's words on what no lookup would turn up: unwritten conventions,
 the reasons behind choices, and gotchas the docs don't mention.
 
-## Links between skills
+## Loading other skills
 
-- **Relative paths:** link other skills as `[pr-proof](../pr-proof/SKILL.md)`,
-  and sections as `../pr-tend/SKILL.md#no-merging`.
-- **Headings are API:** before renaming a heading or moving or renaming a file,
-  find links to it from other skills and update them.
+Point to another skill by name and purpose, as in "load the `spec` skill to
+record it". It works wherever the skills are installed, and costs nothing until
+it's followed.
 
 ## Verify
 

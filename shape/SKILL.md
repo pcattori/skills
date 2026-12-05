@@ -7,7 +7,7 @@ description: Use when the user says 'shape' or wants to shape work before it's b
 
 Shape a piece of work until it's ready to build.
 
-Agree on what it promises callers and record that in the spec; load the `spec` skill for how.
+Agree on what it promises callers, and load the `spec` skill to record it.
 Capture everything else about the work in a pitch.
 
 - **Appetite:** how much complexity the work is worth: the core cases it must
@@ -24,7 +24,7 @@ Capture everything else about the work in a pitch.
 2. Load the `align` skill and interview the user about the problem, the core
    cases, the appetite, what's out, and the risks.
 3. Recommend the smallest appetite that handles the core cases; load the
-   `simplicity` skill for how to hold to it.
+   `simplicity` skill to hold to it.
 4. Once every question is settled, draft the pitch as your recap and ask the
    user to confirm it.
 
