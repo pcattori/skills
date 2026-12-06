@@ -4,7 +4,7 @@
 Adds "id" and "ts" and prints the id. If the row is malformed, writes nothing,
 names each problem, and exits 1.
 
-Usage: log.py LOG < row.json
+Usage: decisions.py LOG < row.json
 """
 
 from __future__ import annotations
@@ -35,8 +35,8 @@ def problems(row: dict[str, object], ids: set[str]) -> list[str]:
     found += [f"unknown field: {f}" for f in sorted(row.keys() - REQUIRED - OPTIONAL)]
     if "priority" in row and row["priority"] not in ("P0", "P1", "P2", "P3"):
         found.append("priority must be P0, P1, P2, or P3")
-    if "status" in row and row["status"] not in ("done", "declined", "deferred"):
-        found.append("status must be done, declined, or deferred")
+    if "status" in row and row["status"] not in ("accepted", "declined", "deferred"):
+        found.append("status must be accepted, declined, or deferred")
     if "raised_by" in row and not (row["raised_by"] and is_text_list(row["raised_by"])):
         found.append("raised_by must be a non-empty list of names")
     found += [
@@ -60,7 +60,7 @@ def problems(row: dict[str, object], ids: set[str]) -> list[str]:
 
 def main() -> int:
     if len(sys.argv) != 2:
-        sys.exit("Usage: log.py LOG < row.json")
+        sys.exit("Usage: decisions.py LOG < row.json")
     path = os.path.expanduser(sys.argv[1])
     raw = cast(object, json.load(sys.stdin))
     if not isinstance(raw, dict):

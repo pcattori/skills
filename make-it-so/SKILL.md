@@ -50,11 +50,12 @@ reason.
 Don't let the perfect be the enemy of the good. Move on from a stage after 3
 rounds, or sooner once a round turns up nothing you fix.
 
-Decide each finding yourself:
+Decide each finding yourself, and log the call if a reviewer might want to
+overturn it:
 
-- **Fix** bugs, spec violations, and flaws in the design you built.
-- **Decline** nits, hardening beyond the pitch, and growth in scope.
-- **Defer** what's real but outside the appetite, or needs the user's call.
+- **Accept:** fix bugs, spec violations, and flaws in your own design.
+- **Decline:** nits, hardening beyond the pitch, and growth in scope.
+- **Defer:** what's real but outside the appetite, or needs the user's call.
 
 ## Before handoff
 
@@ -63,8 +64,6 @@ Check the work against the pitch and the spec:
 - Every rule and tripwire has a passing test through the caller's interface.
 - The appetite's bounds hold.
 - Every P0 to P2 change has a row in the log.
-- Rows cite `evidence` that survives a history rewrite, like test names and
-  file or symbol paths, not commit SHAs.
 
 Fix what you can, log the rest as `deferred`, and commit.
 

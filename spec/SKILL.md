@@ -90,17 +90,13 @@ resolve it before implementing the affected behavior for real.
 
 ## Show recorded changes
 
-Follow [Display diff](references/display-diff.md) to show each recorded edit as
-a diff, checked against the new text. Make one edit per term, rule, or limit.
-Label it with the term, the capability and a short rule label
-(`Claim a wishlist item — Claim limit`), or the limit. This reports an edit
-already made, not a request for approval.
+Show each recorded edit as a diff, following [Diffs](references/diff.md). This
+reports an edit already made, not a request for approval.
 
 ## Review proposed changes
 
-Show proposed edits together as diffs checked against the old text, split and
-labeled as for [recorded changes](#show-recorded-changes). The diffs are numbered
-across files, so the user can approve by number.
+Show proposed edits together as diffs, following [Diffs](references/diff.md),
+so the user can approve them by number.
 
 Add **Why** after the diffs, by edit number, only for an existing behavior edit
 that needs a sentence of context. Keep labels and **Why** out of the proposed

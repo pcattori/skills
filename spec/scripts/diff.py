@@ -13,7 +13,7 @@ Reads a JSON array of edits on stdin, in display order:
 edits already made; "old" requires the old text to appear, for proposed edits.
 An empty side always passes. If any check fails, nothing is written.
 
-Usage: render-diff.py [--out FILE] [--format html|md] < edits.json
+Usage: diff.py [--out FILE] [--format html|md] < edits.json
 Exits 1 and names each failing edit when a check fails.
 """
 
