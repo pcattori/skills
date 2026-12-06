@@ -27,20 +27,30 @@ def slug(heading: str) -> str:
 
 
 def main() -> int:
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parents[2]).resolve()
+    root = Path(
+        sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parents[2]
+    ).resolve()
     files = sorted(root.rglob("*.md"))
-    anchors = {f: {slug(h) for h in HEADING.findall(strip_code(f.read_text()))} for f in files}
+    anchors = {
+        f: {slug(m.group(1)) for m in HEADING.finditer(strip_code(f.read_text()))}
+        for f in files
+    }
 
-    broken = []
+    broken: list[str] = []
     for f in files:
-        for target in LINK.findall(strip_code(f.read_text())):
+        for m in LINK.finditer(strip_code(f.read_text())):
+            target = m.group(1)
             if re.match(r"^[a-z][a-z0-9+.-]*:", target):
                 continue  # http:, mailto:, etc.
             path, _, anchor = target.partition("#")
             dest = (f.parent / path).resolve() if path else f
             if not dest.exists():
                 broken.append(f"{f.relative_to(root)}: missing file {target}")
-            elif anchor and dest.suffix == ".md" and anchor not in anchors.get(dest, set()):
+            elif (
+                anchor
+                and dest.suffix == ".md"
+                and anchor not in anchors.get(dest, set())
+            ):
                 broken.append(f"{f.relative_to(root)}: missing anchor {target}")
 
     print("\n".join(broken) or f"All links resolve in {len(files)} files.")

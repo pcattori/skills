@@ -25,6 +25,9 @@ body a person can scan without their eyes glazing over; load the
 - **Files:** follow the [Agent Skills spec](https://agentskills.io/specification):
   `<name>/SKILL.md`, plus `references/` for docs the agent reads, `assets/` for
   templates and other files it uses in output, and `scripts/` for code it runs.
+- **Scripts:** write standard-library Python that runs on the system `python3`
+  (3.9 on macOS). Check it with `ruff` and `basedpyright` at their defaults, as the
+  editor does; if a fix needs a newer Python, rewrite the code instead.
 
 ## Description
 

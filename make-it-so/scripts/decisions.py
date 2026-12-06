@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import datetime, timezone
+import time
 from typing import cast
 
 TEXT = ("title", "summary", "motivation", "proposal")
@@ -77,7 +77,7 @@ def main() -> int:
     if found := problems(row, ids):
         sys.exit("\n".join(found))
 
-    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     row_id = f"d{len(ids) + 1}"
     row = {"id": row_id, "ts": ts, **row}
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
