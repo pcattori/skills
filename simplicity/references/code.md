@@ -15,9 +15,11 @@
   interfaces for cases that don't exist yet, like a plug-in interface with one
   implementation.
 
+- **Run the diagnostics:** when reviewing code, load the `lang` skill
+  and use the tools in the Diagnostics section for the code's language that fit
+  the review.
+
 - **Don't turn measures into targets (Goodhart's law):** complexity scores and
   reports of unused or duplicated code show where to look, not necessarily what
-  to fix. Judge what they flag on its merits. Driving the numbers down for their
-  own sake is like chasing 100% test coverage: past the knee, it costs more than
-  it gains. Load the skill for the code's language, like `lang-typescript`, to
-  find a tool that reports them.
+  to fix. Judge what they flag on its merits. Like test coverage, past the knee
+  they cost more to lower than they gain.

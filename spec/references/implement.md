@@ -34,7 +34,8 @@ type Event = {
 ## Behavior informs tests
 
 Spec tests verify caller-visible behavior and mirror the capabilities, rules,
-and examples in `spec/behavior.md`.
+and examples in `spec/behavior.md`. Load the `lang` skill and follow the
+Testing section for the project's language.
 
 - **Through the caller's interface:** call the API a developer would, or drive
   the real UI with browser automation. Tests of internals live beside the code,

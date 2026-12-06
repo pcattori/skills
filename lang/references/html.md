@@ -1,11 +1,8 @@
----
-name: lang-html
-description: HTML authoring preferences. Use when creating or revising HTML documents, visualizations, or interactive explainers.
----
-
 # HTML
 
-Preferred libraries for HTML documents, visualizations, and interactive explainers.
+## Defaults
+
+For HTML documents, visualizations, and interactive explainers:
 
 - **Math notation:** [KaTeX](https://katex.org/).
 - **Diagrams:** [Mermaid](https://mermaid.js.org/) rendered via [Pele](https://github.com/obsidianmd/pele).

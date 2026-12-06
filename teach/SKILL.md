@@ -38,8 +38,8 @@ for hostnames.
 Use inline HTML when a visualization, interaction, or animation makes the
 current step clearer than prose or a static diagram. If no HTML renderer is
 loaded, search your tools for one; without one, use a diagram. Load the
-`lang-html` skill to choose libraries. Keep it focused on the current lesson
-step.
+`lang` skill and use the HTML Defaults section to choose libraries. Keep it
+focused on the current lesson step.
 
 Use diagrams when they clarify relationships, flows, or memory layout.
 
