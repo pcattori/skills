@@ -1,27 +1,27 @@
 # Skills
 
-| Skill                                     | Adapted from                                                                                                         | What it does                                                        |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| [`align`](align/)                         | [`mattpocock/grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)                 | Runs a decision interview for a plan, design, or idea              |
-| [`branch-retell`](branch-retell/)         |                                                                                                                      | Rewrites a branch's commits into a history reviewers can follow     |
-| [`consult`](consult/)                     | [`tstack/council`](https://github.com/t3dotgg/tstack/tree/main/skills/council)                                       | Gets independent review from other models                           |
-| [`lang`](lang/)                           |                                                                                                                      | Language defaults, testing conventions, and simplifying tools       |
-| [`make-it-so`](make-it-so/)               |                                                                                                                      | Builds shaped work on its own, from pitch to a reviewed branch      |
-| [`me`](me/)                               |                                                                                                                      | Personal information, such as my identity and online profiles       |
-| [`orient`](orient/)                       |                                                                                                                      | Walks through unfamiliar work step by step, glossing jargon         |
-| [`pr-comments`](pr-comments/)             | [`tstack/leaving-pr-comments`](https://github.com/t3dotgg/tstack/tree/main/skills/leaving-pr-comments)               | Sets attribution and content for PR comments posted on your behalf  |
-| [`pr-create`](pr-create/)                 | [`tstack/file-pr`](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr)                                       | Creates PRs and writes or revises their titles and descriptions     |
-| [`pr-full`](pr-full/)                     | [`tstack/full-stop`](https://github.com/t3dotgg/tstack/tree/main/skills/full-stop)                                   | Owns a change from implementation through a merge-ready PR          |
-| [`pr-proof`](pr-proof/)                   |                                                                                                                      | Proves a change works and reports the evidence                      |
-| [`pr-tend`](pr-tend/)                     | [`tstack/babysit-pr`](https://github.com/t3dotgg/tstack/tree/main/skills/babysit-pr)                                 | Addresses review feedback and monitors review and CI                |
-| [`riff`](riff/)                           |                                                                                                                      | Proposes alternatives to a name, idea, or phrasing                  |
-| [`shape`](shape/)                         | [Shape Up](https://basecamp.com/shapeup)                                                                             | Shapes work into spec changes and a pitch before it's built         |
-| [`simplicity`](simplicity/)               | [`pstack` principles](https://github.com/cursor/plugins/tree/main/pstack/skills)                                     | Pares plans, designs, and changes down to what the core case needs  |
-| [`skill-install`](skill-install/)         |                                                                                                                      | Installs, updates, and removes skills in `~/.agents/skills`         |
-| [`skill-write`](skill-write/)             |                                                                                                                      | Authors and organizes agent skills                                  |
-| [`spec`](spec/)                           | [`mattpocock/domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)    | Defines domain language and behavioral contracts                    |
-| [`teach`](teach/)                         |                                                                                                                      | Teaches a topic interactively, from first principles                |
-| [`write-for-humans`](write-for-humans/)   |                                                                                                                      | Writes Markdown that people can scan                                |
+| Skill                                          | Adapted from                                                                                                      | What it does                                                       |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [`align`](skills/align/)                       | [`mattpocock/grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)              | Runs a decision interview for a plan, design, or idea              |
+| [`branch-retell`](skills/branch-retell/)       |                                                                                                                   | Rewrites a branch's commits into a history reviewers can follow    |
+| [`consult`](skills/consult/)                   | [`tstack/council`](https://github.com/t3dotgg/tstack/tree/main/skills/council)                                    | Gets independent review from other models                          |
+| [`lang`](skills/lang/)                         |                                                                                                                   | Language defaults, testing conventions, and simplifying tools      |
+| [`make-it-so`](skills/make-it-so/)             |                                                                                                                   | Builds shaped work on its own, from pitch to a reviewed branch     |
+| [`me`](skills/me/)                             |                                                                                                                   | Personal information, such as my identity and online profiles      |
+| [`orient`](skills/orient/)                     |                                                                                                                   | Walks through unfamiliar work step by step, glossing jargon        |
+| [`pr-comments`](skills/pr-comments/)           | [`tstack/leaving-pr-comments`](https://github.com/t3dotgg/tstack/tree/main/skills/leaving-pr-comments)            | Sets attribution and content for PR comments posted on your behalf |
+| [`pr-create`](skills/pr-create/)               | [`tstack/file-pr`](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr)                                    | Creates PRs and writes or revises their titles and descriptions    |
+| [`pr-full`](skills/pr-full/)                   | [`tstack/full-stop`](https://github.com/t3dotgg/tstack/tree/main/skills/full-stop)                                | Owns a change from implementation through a merge-ready PR         |
+| [`pr-proof`](skills/pr-proof/)                 |                                                                                                                   | Proves a change works and reports the evidence                     |
+| [`pr-tend`](skills/pr-tend/)                   | [`tstack/babysit-pr`](https://github.com/t3dotgg/tstack/tree/main/skills/babysit-pr)                              | Addresses review feedback and monitors review and CI               |
+| [`riff`](skills/riff/)                         |                                                                                                                   | Proposes alternatives to a name, idea, or phrasing                 |
+| [`shape`](skills/shape/)                       | [Shape Up](https://basecamp.com/shapeup)                                                                          | Shapes work into spec changes and a pitch before it's built        |
+| [`simplicity`](skills/simplicity/)             | [`pstack` principles](https://github.com/cursor/plugins/tree/main/pstack/skills)                                  | Pares plans, designs, and changes down to what the core case needs |
+| [`skill-install`](skills/skill-install/)       |                                                                                                                   | Installs, updates, and removes skills in `~/.agents/skills`        |
+| [`skill-write`](skills/skill-write/)           |                                                                                                                   | Authors and organizes agent skills                                 |
+| [`spec`](skills/spec/)                         | [`mattpocock/domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) | Defines domain language and behavioral contracts                   |
+| [`teach`](skills/teach/)                       |                                                                                                                   | Teaches a topic interactively, from first principles               |
+| [`write-for-humans`](skills/write-for-humans/) |                                                                                                                   | Writes Markdown that people can scan                               |
 
 ## Settings
 
@@ -43,8 +43,8 @@ Each overrides that skill's default.
   locally with the `coderabbit` CLI.
 ```
 
-| Skill        | Setting             | Default                                      |
-| ------------ | ------------------- | -------------------------------------------- |
-| `make-it-so` | Revision reviewer   | `consult`'s default reviewer                 |
-| `make-it-so` | Critique reviewers  | None, so the Critique stage is skipped       |
-| `make-it-so` | CI review gates     | None                                         |
+| Skill        | Setting            | Default                                |
+| ------------ | ------------------ | -------------------------------------- |
+| `make-it-so` | Revision reviewer  | `consult`'s default reviewer           |
+| `make-it-so` | Critique reviewers | None, so the Critique stage is skipped |
+| `make-it-so` | CI review gates    | None                                   |
