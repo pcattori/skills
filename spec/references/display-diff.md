@@ -1,11 +1,6 @@
----
-name: display-diff
-description: Use when showing a diff or highlighting exactly what changed in a file.
----
-
 # Display diff
 
-Render diffs with [render-diff.py](scripts/render-diff.py) instead of writing
+Render diffs with [render-diff.py](../scripts/render-diff.py) instead of writing
 diff HTML or Markdown by hand. Pass the edits as JSON on stdin, in display order.
 The script groups them by file, numbers them across files, and highlights
 changed words.

@@ -1,15 +1,10 @@
----
-name: decisions
-description: Use when the user says 'decisions' or asks to log, record, or rank the decisions made during a piece of work.
----
-
 # Decisions
 
 Log each decision as you make it, while you still know why, so someone catching
 up later can see what was decided and overturn it. The log is
 `~/.work/<repo>/<slug>/decisions.jsonl`, beside the work's pitch.
 
-Add rows with [log.py](scripts/log.py) and never edit them;
+Add rows with [log.py](../scripts/log.py) and never edit them;
 to undo a decision, log a row that supersedes it.
 
 ## What to log

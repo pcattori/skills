@@ -28,8 +28,15 @@ import re
 import subprocess
 import sys
 import urllib.parse
+from typing import cast
 
 e = html.escape
+
+Edit = dict[str, str]
+Row = tuple[str, str]  # (" " | "-" | "+", line)
+Card = tuple[int, str, list[Row]]  # (number, label, rows)
+Group = tuple[str, str, list[Card]]  # (repo path, absolute path, cards)
+Seg = tuple[str, list[str], list[str]]  # ("eq" | "chg", old tokens, new tokens)
 
 # Words and whitespace are separate tokens; so are , . ; so "checks" and
 # "checks," still match.
@@ -56,11 +63,11 @@ CSS = """<style>
 </style>"""
 
 
-def line_rows(old: str, new: str) -> list[tuple[str, str]]:
+def line_rows(old: str, new: str) -> list[Row]:
     """Tag each line ' ' (unchanged), '-' (removed), or '+' (added)."""
     a = old.split("\n") if old else []
     b = new.split("\n") if new else []
-    rows = []
+    rows: list[Row] = []
     matcher = difflib.SequenceMatcher(None, a, b, autojunk=False)
     for op, i1, i2, j1, j2 in matcher.get_opcodes():
         if op == "equal":
@@ -74,25 +81,31 @@ def word_sides(old: str, new: str) -> tuple[list[str], list[str]]:
     """Return HTML rows for each side, with changed words wrapped in del/ins."""
     a, b = TOKEN.findall(old), TOKEN.findall(new)
     matcher = difflib.SequenceMatcher(None, a, b, autojunk=False)
-    segs = [
-        ["eq" if op == "equal" else "chg", a[i1:i2], b[j1:j2]]
+    segs: list[Seg] = [
+        ("eq" if op == "equal" else "chg", a[i1:i2], b[j1:j2])
         for op, i1, i2, j1, j2 in matcher.get_opcodes()
     ]
 
     # Absorb tiny unchanged runs between changes so highlights aren't speckled.
-    def short(toks):
+    def short(toks: list[str]) -> bool:
         return "\n" not in toks and sum(len(t) for t in toks if t.strip()) <= 3
 
     k = 1
     while k < len(segs) - 1:
         before, mid, after = segs[k - 1], segs[k], segs[k + 1]
         if mid[0] == "eq" and before[0] == after[0] == "chg" and short(mid[1]):
-            segs[k - 1 : k + 2] = [["chg", *(before[s] + mid[s] + after[s] for s in (1, 2))]]
+            merged = (
+                "chg",
+                before[1] + mid[1] + after[1],
+                before[2] + mid[2] + after[2],
+            )
+            segs[k - 1 : k + 2] = [merged]
         else:
             k += 1
 
-    def side(idx, tag):
-        rows, cur = [], ""
+    def side(idx: int, tag: str) -> list[str]:
+        rows: list[str] = []
+        cur = ""
         for kind, *toks in segs:
             for n, piece in enumerate("".join(toks[idx]).split("\n")):
                 if n:
@@ -111,14 +124,15 @@ def word_sides(old: str, new: str) -> tuple[list[str], list[str]]:
     return side(0, "del"), side(1, "ins")
 
 
-def render_rows(rows: list[tuple[str, str]]) -> str:
-    def row(kind, sign, label, inner):
+def render_rows(rows: list[Row]) -> str:
+    def row(kind: str, sign: str, label: str, inner: str) -> str:
         return (
             f'<div class="row {kind}"><span class="sign" aria-label="{label}">{sign}</span>'
-            f'<code>{inner or "&#8203;"}</code></div>'
+            f"<code>{inner or '&#8203;'}</code></div>"
         )
 
-    out, i = [], 0
+    out: list[str] = []
+    i = 0
     while i < len(rows):
         if rows[i][0] == " ":
             out.append(row("same", " ", "Unchanged", e(rows[i][1])))
@@ -156,7 +170,7 @@ def repo_path(path: str) -> str:
     return os.path.relpath(path, root)
 
 
-def check(n: int, edit: dict) -> str | None:
+def check(n: int, edit: Edit) -> str | None:
     side = edit.get("check")
     if side is None:
         return None
@@ -169,20 +183,22 @@ def check(n: int, edit: dict) -> str | None:
         with open(edit["file"], encoding="utf-8") as f:
             content = f.read()
     except OSError as err:
-        return f'{n}. {edit["label"]}: {err}'
+        return f"{n}. {edit['label']}: {err}"
     if text not in content:
-        return f'{n}. {edit["label"]}: {side} text not found in {edit["file"]}'
+        return f"{n}. {edit['label']}: {side} text not found in {edit['file']}"
     return None
 
 
-def build(edits: list[dict]):
+def build(edits: list[Edit]) -> tuple[list[Group], list[str]]:
     """Group edits by file in order of first appearance and number them."""
-    by_file: dict[str, list[dict]] = {}
+    by_file: dict[str, list[Edit]] = {}
     for edit in edits:
         by_file.setdefault(os.path.abspath(edit["file"]), []).append(edit)
-    groups, errors, n = [], [], 0
+    groups: list[Group] = []
+    errors: list[str] = []
+    n = 0
     for path, file_edits in by_file.items():
-        cards = []
+        cards: list[Card] = []
         for edit in file_edits:
             n += 1
             if err := check(n, edit):
@@ -194,22 +210,25 @@ def build(edits: list[dict]):
     return groups, errors
 
 
-def to_html(groups) -> str:
+def to_html(groups: list[Group]) -> str:
     out = ['<!doctype html><html><head><meta charset="utf-8">', CSS, "</head><body>"]
     for path, abspath, cards in groups:
         href = "file://" + urllib.parse.quote(abspath)
-        out.append(f'<h3 class="file"><span class="pencil">✏️</span><a href="{href}">{e(path)}</a></h3>')
+        out.append(
+            f'<h3 class="file"><span class="pencil">✏️</span><a href="{href}">{e(path)}</a></h3>'
+        )
         for n, label, rows in cards:
-            out.append(
+            card = (
                 f'<section class="edit"><div class="edit-label"><span class="num">{n}</span>{e(label)}</div>'
                 f'<div class="patch">{render_rows(rows)}</div></section>'
             )
+            out.append(card)
     out.append("</body></html>")
     return "\n".join(out)
 
 
-def to_md(groups) -> str:
-    out = []
+def to_md(groups: list[Group]) -> str:
+    out: list[str] = []
     for path, abspath, cards in groups:
         out.append(f"### ✏️ [{path}](<{abspath}>)\n")
         for n, label, rows in cards:
@@ -218,25 +237,32 @@ def to_md(groups) -> str:
     return "\n".join(out)
 
 
+class Args(argparse.Namespace):
+    out: str | None = None
+    format: str = "html"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--out", help="write here and print the path, instead of stdout")
-    parser.add_argument("--format", choices=["html", "md"], default="html")
-    args = parser.parse_args()
+    _ = parser.add_argument(
+        "--out", help="write here and print the path, instead of stdout"
+    )
+    _ = parser.add_argument("--format", choices=["html", "md"], default="html")
+    args = parser.parse_args(namespace=Args())
 
-    groups, errors = build(json.load(sys.stdin))
+    groups, errors = build(cast("list[Edit]", json.load(sys.stdin)))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
     text = to_html(groups) if args.format == "html" else to_md(groups)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
-            f.write(text)
+            _ = f.write(text)
         print(args.out)
     else:
-        sys.stdout.write(text)
+        _ = sys.stdout.write(text)
     return 0
 
 

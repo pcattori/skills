@@ -13,6 +13,7 @@ import json
 import os
 import sys
 from datetime import datetime, timezone
+from typing import cast
 
 TEXT = ("title", "summary", "motivation", "proposal")
 REQUIRED = {"priority", "status", "raised_by", *TEXT}
@@ -24,10 +25,12 @@ def is_text(value: object) -> bool:
 
 
 def is_text_list(value: object) -> bool:
-    return isinstance(value, list) and all(is_text(v) for v in value)
+    return isinstance(value, list) and all(
+        is_text(v) for v in cast("list[object]", value)
+    )
 
 
-def problems(row: dict, ids: set[str]) -> list[str]:
+def problems(row: dict[str, object], ids: set[str]) -> list[str]:
     found = [f"missing field: {f}" for f in sorted(REQUIRED - row.keys())]
     found += [f"unknown field: {f}" for f in sorted(row.keys() - REQUIRED - OPTIONAL)]
     if "priority" in row and row["priority"] not in ("P0", "P1", "P2", "P3"):
@@ -36,10 +39,17 @@ def problems(row: dict, ids: set[str]) -> list[str]:
         found.append("status must be done, declined, or deferred")
     if "raised_by" in row and not (row["raised_by"] and is_text_list(row["raised_by"])):
         found.append("raised_by must be a non-empty list of names")
-    found += [f"{f} must be non-empty text" for f in TEXT if f in row and not is_text(row[f])]
-    if is_text(row.get("title")) and len(row["title"].split()) > 8:
+    found += [
+        f"{f} must be non-empty text" for f in TEXT if f in row and not is_text(row[f])
+    ]
+    title, proposal = row.get("title"), row.get("proposal")
+    if isinstance(title, str) and len(title.split()) > 8:
         found.append("title must be 8 words or fewer")
-    if is_text(row.get("proposal")) and not row["proposal"].rstrip().endswith("?"):
+    if (
+        isinstance(proposal, str)
+        and proposal.strip()
+        and not proposal.rstrip().endswith("?")
+    ):
         found.append("proposal must be a question ending in '?'")
     if "evidence" in row and not is_text_list(row["evidence"]):
         found.append("evidence must be a list of references")
@@ -52,23 +62,28 @@ def main() -> int:
     if len(sys.argv) != 2:
         sys.exit("Usage: log.py LOG < row.json")
     path = os.path.expanduser(sys.argv[1])
-    row = json.load(sys.stdin)
-    if not isinstance(row, dict):
+    raw = cast(object, json.load(sys.stdin))
+    if not isinstance(raw, dict):
         sys.exit("the row must be a JSON object")
+    row = cast("dict[str, object]", raw)
 
-    ids = set()
+    ids: set[str] = set()
     if os.path.exists(path):
         with open(path, encoding="utf-8") as log:
-            ids = {json.loads(line)["id"] for line in log if line.strip()}
+            logged = [
+                cast("dict[str, str]", json.loads(line)) for line in log if line.strip()
+            ]
+            ids = {r["id"] for r in logged}
     if found := problems(row, ids):
         sys.exit("\n".join(found))
 
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    row = {"id": f"d{len(ids) + 1}", "ts": ts, **row}
+    row_id = f"d{len(ids) + 1}"
+    row = {"id": row_id, "ts": ts, **row}
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "a", encoding="utf-8") as log:
-        log.write(json.dumps(row) + "\n")
-    print(row["id"])
+        _ = log.write(json.dumps(row) + "\n")
+    print(row_id)
     return 0
 
 

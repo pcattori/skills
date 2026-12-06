@@ -26,7 +26,8 @@ and keep going. Never push or open a PR.
 1. Read the pitch at `~/.work/<repo>/<slug>/pitch.md` and the spec diff it
    names.
 2. Load the `spec` skill to implement against the spec, the `simplicity` skill
-   to hold to the appetite, and the `decisions` skill to log as you go.
+   to hold to the appetite, and read [Decisions](references/decisions.md) to
+   log as you go.
 3. Create the branch from the commit that holds the shaped spec.
 
 ## Build

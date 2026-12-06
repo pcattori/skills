@@ -90,9 +90,9 @@ resolve it before implementing the affected behavior for real.
 
 ## Show recorded changes
 
-Load the `display-diff` skill to show each recorded edit as a diff, checked
-against the new text. Make one edit per term, rule, or limit. Label it with the
-term, the capability and a short rule label
+Follow [Display diff](references/display-diff.md) to show each recorded edit as
+a diff, checked against the new text. Make one edit per term, rule, or limit.
+Label it with the term, the capability and a short rule label
 (`Claim a wishlist item — Claim limit`), or the limit. This reports an edit
 already made, not a request for approval.
 
