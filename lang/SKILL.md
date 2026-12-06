@@ -15,4 +15,5 @@ file leaves out sections it has nothing for.
 
 - **Defaults:** tools and libraries to pick for new work, by need.
 - **Testing:** how to write tests.
-- **Diagnostics:** tools that report complex, unused, or duplicated code.
+- **Simplifying:** techniques and tools for making code smaller and easier to
+  follow.

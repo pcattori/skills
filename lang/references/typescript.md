@@ -59,14 +59,15 @@ const fixture = {
 };
 ```
 
-## Diagnostics
+## Simplifying
 
 [Fallow](https://github.com/fallow-rs/fallow) finds complex, unused, and
 duplicated code. Treat what it reports as places to look, not scores to lower.
 Run `fallow` if it's installed, or else through the project's package runner,
 like `pnpm dlx fallow`, and read its JSON.
 
-- **Complexity:** list every function, worst first:
+- **Complexity:** list every function's cyclomatic and cognitive complexity,
+  worst cognitive first:
 
   ```sh
   fallow health --complexity --production --max-cyclomatic 0 --max-cognitive 0 \
