@@ -10,18 +10,28 @@ human maintaining it. Write for both: an accurate trigger for the agent, and a
 body a person can scan without their eyes glazing over; load the
 `write-for-humans` skill to write it.
 
+## Concepts and workflows
+
+Every skill is one of two kinds, and the kind decides how it's found, split,
+and written:
+
+- **Concept:** what to know about a subject, like `lang` or `simplicity`. The
+  agent finds it when the subject comes up.
+- **Workflow:** how to do a piece of work, like `shape` or `consult`. The user
+  asks for it, or another workflow loads it by name.
+
 ## Naming and layout
 
 - **Group by prefix:** give related skills a shared prefix when there are several
-  in one domain (`pr-`, `lang-`, `skill-`). Name each after the word you'd
+  in one domain (`pr-`, `skill-`). Name each after the word you'd
   actually type to ask for it.
 - **Generic first, specific on top:** keep conventions specific to one host or
   company, like GitLab quick actions for assigning reviewers, in their own skill
   layered on a generic one like `pr-create`.
-- **Own skill or reference file:** split material into its own skill when the
-  parent's description would have to list its cases for the agent to find it.
-  A `toolchains` skill covering TypeScript and HTML became `lang-typescript` and
-  `lang-html`.
+- **Own skill or reference file:** a concept covers a whole subject, with a
+  reference file per part, like `lang`. A workflow gets its own skill when the
+  user asks for it or several workflows run it; otherwise it's a reference file
+  of the one workflow that runs it.
 - **Files:** follow the [Agent Skills spec](https://agentskills.io/specification):
   `<name>/SKILL.md`, plus `references/` for docs the agent reads, `assets/` for
   templates and other files it uses in output, and `scripts/` for code it runs.
@@ -33,14 +43,14 @@ body a person can scan without their eyes glazing over; load the
 
 List the distinct cases that should load the skill:
 `Use when <case>, <case>, or <case>.` Give each case once; synonyms for the same
-case add load without adding reach. Include the words you actually speak or type, but
-don't summarize the body. Cases are what the user asks for, like
-`Use when the user says 'shape'…`; other skills
-[load it by name](#loading-other-skills), not by matching its description.
+case add load without adding reach. Don't summarize the body.
 
-Open with a subject (`<Subject>. Use when …`) only when the cases don't make it
-obvious, such as a skill named after a project, or one that adds a convention
-like attribution to an everyday task.
+- **Workflow:** the cases are what the user asks for, in the words they say or
+  type, like `Use when the user says 'shape'…`. Other workflows
+  [load it by name](#loading-other-skills), not by matching its description.
+- **Concept:** the cases are the moments its subject comes up, like "writing or
+  reviewing code". Open with the subject when the moments don't say what the
+  skill holds, as in `Language tooling and conventions. Use when …`.
 
 ## Body
 
@@ -48,8 +58,8 @@ like attribution to an everyday task.
 - **Capabilities, not products:** name what the agent needs ("inline HTML", "the
   question tool") and what to do without it, not the product or tool that
   provides it. Products should document their own tools.
-- **Autonomy needs limits:** a skill that lets the agent act on its own states
-  what the request authorizes, when to ask, and how it ends.
+- **Rules of engagement:** a skill that acts on its own states what the
+  request authorizes, when to ask, and how it ends.
 
 ## Warm cache
 
@@ -64,9 +74,13 @@ the reasons behind choices, and gotchas the docs don't mention.
 
 Point to another skill by name and purpose, as in "load the `spec` skill to
 record it". It works wherever the skills are installed, and costs nothing until
-it's followed.
+it's followed. When only one part of a concept is needed, name the section too, as in "load the `lang` skill and use the Diagnostics section for the
+code's language".
 
 ## Verify
+
+After renaming or removing a skill, search every skill for its old name and
+update the references.
 
 Check that every relative link and `#anchor` pointing into a skill you changed
 still resolves by running [check-links.py](scripts/check-links.py).
