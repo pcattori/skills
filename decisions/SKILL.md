@@ -39,7 +39,7 @@ Write for someone who hasn't read the code.
 | `summary`    | what was decided, in one or two sentences                                                     |
 | `motivation` | why                                                                                           |
 | `proposal`   | a question that "yes" answers by keeping the decision as it is                                |
-| `evidence`   | optional: references such as `file:line`, a commit, or a test name                            |
+| `evidence`   | optional: references such as `file:line` or a test name, never a commit SHA                   |
 | `supersedes` | optional: the id of the row this one replaces                                                 |
 
 The script adds the id and timestamp, and rejects a malformed row:

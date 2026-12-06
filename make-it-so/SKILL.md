@@ -62,8 +62,8 @@ Check the work against the pitch and the spec:
 - Every rule and tripwire has a passing test through the caller's interface.
 - The appetite's bounds hold.
 - Every P0 to P2 change has a row in the log.
-- Reasons a future reader needs, like a rabbit hole's workaround, are in code
-  comments where they apply, and the rows cite them in `evidence`.
+- Rows cite `evidence` that survives a history rewrite, like test names and
+  file or symbol paths, not commit SHAs.
 
 Fix what you can, log the rest as `deferred`, and commit.
 
