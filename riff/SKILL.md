@@ -5,9 +5,8 @@ description: Use when the user asks for alternatives to a name, idea, or phrasin
 
 # Riff
 
-Propose alternatives to the thing the user gives you: your best 3, then 5 more
-ranging from most pedantic to most creative. A number in the request, like
-`riff 8`, sets the size of the range list; the top list stays at 3.
+Propose 5 alternatives to the thing the user gives you, ranked. A number in the
+request, like `riff 8`, sets how many; the extra options are more of your best.
 
 ## Before riffing
 
@@ -16,31 +15,27 @@ tell what to riff on.
 
 Find the constraints first: what the thing is for, conventions around it (such
 as sibling names in the codebase), and anything the user already rejected. Look
-these up rather than asking. Every option must fit them, the creative ones too.
+these up rather than asking. Every option must fit them, the metaphor too.
+
+## Generate, then rank
+
+1. Come up with your best 3.
+2. Add one pedantic option: the most literal and conventional.
+3. Add one metaphor or analogy, grounded enough that it could still be used.
+4. Rank all of them together, best first. The pedantic and the metaphor can
+   rank in the top 3 if they earn it.
 
 ## Format
 
 ```markdown
-**Top 3**
-
 - 🥇 **<option>**: <why it works, in one line>
 - 🥈 **<option>**: <why>
 - 🥉 **<option>**: <why>
-
-**From most pedantic to most creative**
-
-1. <option>
-2. <option>
-3. <option>
-4. <option>
-5. <option>
+- **<option>**: <why>
+- **<option>**: <why>
 ```
 
-- **Top 3:** your strongest picks, best first. The 🥇 is your recommendation, so
-  add nothing after the lists.
-- **Range:** distinct from the top 3. The first option is the most literal and
-  conventional; the last is the most metaphorical or unexpected that still
-  works.
+The 🥇 is your recommendation, so add nothing after the list.
 
 ## Follow-ups
 
