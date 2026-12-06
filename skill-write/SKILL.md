@@ -31,7 +31,8 @@ and written:
 - **Own skill or reference file:** a concept covers a whole subject, with a
   reference file per part, like `lang`. A workflow gets its own skill when the
   user asks for it or several workflows run it; otherwise it's a reference file
-  of the one workflow that runs it.
+  of the one workflow that runs it. Prefer keeping steps in SKILL.md, where
+  they're followed more reliably than in a reference file.
 - **Files:** follow the [Agent Skills spec](https://agentskills.io/specification):
   `<name>/SKILL.md`, plus `references/` for docs the agent reads, `assets/` for
   templates and other files it uses in output, and `scripts/` for code it runs.
@@ -60,6 +61,9 @@ case add load without adding reach. Don't summarize the body.
   provides it. Products should document their own tools.
 - **Rules of engagement:** a skill that acts on its own states what the
   request authorizes, when to ask, and how it ends.
+- **Steps as orders:** write a step as an order tied to a moment, like "Before
+  reading the code, run…", not a condition the agent can decide doesn't apply.
+  Put it before any principles, or it reads as one more.
 
 ## Warm cache
 
@@ -74,8 +78,9 @@ the reasons behind choices, and gotchas the docs don't mention.
 
 Point to another skill by name and purpose, as in "load the `spec` skill to
 record it". It works wherever the skills are installed, and costs nothing until
-it's followed. When only one part of a concept is needed, name the section too, as in "load the `lang` skill and use the Diagnostics section for the
-code's language".
+it's followed. When only one part of a concept is needed, name the section too,
+as in "load the `lang` skill and use the Simplifying section for the code's
+language".
 
 ## Verify
 
