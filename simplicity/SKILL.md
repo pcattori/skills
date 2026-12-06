@@ -20,9 +20,8 @@ Reserve it for when the user asks.
 
 ## Hold to the appetite
 
-The appetite is how much complexity the work is worth; load the `shape` skill to
-set one. When none is stated, assume the smallest that handles the core
-case.
+The appetite is how much complexity the work is worth. When none is stated,
+assume the smallest that handles the core case.
 
 Raise it only when you learn the core case itself is harder than expected. A
 hard edge case is a reason to cut the case, not to grow the appetite.
@@ -37,8 +36,7 @@ which requirement it serves. If only a hypothetical does, take the simpler path.
 ## Fail loudly outside the appetite
 
 Make cases outside the appetite fail loudly with their own error instead of
-supporting them halfway. In a project with a spec, load the `spec` skill to
-record them as limits.
+supporting them halfway. In a project with a spec, record them as limits.
 
 ## Use fewer moving parts
 
