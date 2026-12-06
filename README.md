@@ -5,7 +5,7 @@
 | [`align`](align/)                         | [`mattpocock/grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)                 | Runs a decision interview for a plan, design, or idea              |
 | [`branch-retell`](branch-retell/)         |                                                                                                                      | Rewrites a branch's commits into a history reviewers can follow     |
 | [`consult`](consult/)                     | [`tstack/council`](https://github.com/t3dotgg/tstack/tree/main/skills/council)                                       | Gets independent review from other models                           |
-| [`lang`](lang/)                           |                                                                                                                      | Language defaults, testing conventions, and diagnostic tools        |
+| [`lang`](lang/)                           |                                                                                                                      | Language defaults, testing conventions, and simplifying tools       |
 | [`make-it-so`](make-it-so/)               |                                                                                                                      | Builds shaped work on its own, from pitch to a reviewed branch      |
 | [`me`](me/)                               |                                                                                                                      | Personal information, such as my identity and online profiles       |
 | [`orient`](orient/)                       |                                                                                                                      | Walks through unfamiliar work step by step, glossing jargon         |
@@ -22,3 +22,29 @@
 | [`spec`](spec/)                           | [`mattpocock/domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)    | Defines domain language and behavioral contracts                    |
 | [`teach`](teach/)                         |                                                                                                                      | Teaches a topic interactively, from first principles                |
 | [`write-for-humans`](write-for-humans/)   |                                                                                                                      | Writes Markdown that people can scan                                |
+
+## Settings
+
+Some skills read settings from your global instructions, under a heading named
+for the skill. Each setting overrides that skill's default; leave out any you
+don't need. Put them in the file your harness always loads, like
+`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, or `~/.pi/agent/AGENTS.md`:
+
+```markdown
+## Skill settings
+
+Each overrides that skill's default.
+
+### make-it-so
+
+- **Revision reviewer:** GPT Sol.
+- **Critique reviewers:** Gemini Neon and Claude Opus.
+- **CI review gates:** in repos with a `.coderabbit.yaml`, CodeRabbit. Run it
+  locally with the `coderabbit` CLI.
+```
+
+| Skill        | Setting             | Default                                      |
+| ------------ | ------------------- | -------------------------------------------- |
+| `make-it-so` | Revision reviewer   | `consult`'s default reviewer                 |
+| `make-it-so` | Critique reviewers  | None, so the Critique stage is skipped       |
+| `make-it-so` | CI review gates     | None                                         |

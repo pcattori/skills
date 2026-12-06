@@ -40,12 +40,14 @@ reason.
 ## Review in rounds
 
 1. **Revision:** knock out the obvious issues with one reviewer before
-   involving more. Consult the default reviewer twice in parallel: once with
-   no particular focus and once with a focus on simplicity. Save slower models
+   involving more. Consult the Revision reviewer in your make-it-so settings,
+   or else consult's default reviewer, twice in parallel: once with no
+   particular focus and once with a focus on simplicity. Save slower models
    for critique.
-2. **Critique:** consult the extra reviewers your instructions name, and run
-   the CI review gates they name locally. Load a gate's skill, if it has one,
-   to weigh its findings. Skip this stage if they name none.
+2. **Critique:** consult the Critique reviewers in your make-it-so settings,
+   and run the CI review gates listed there locally. Load a gate's skill, if
+   it has one, to weigh its findings. Skip this stage if the settings name
+   none.
 
 Don't let the perfect be the enemy of the good. Move on from a stage after 3
 rounds, or sooner once a round turns up nothing you fix.
