@@ -8,7 +8,6 @@
 | [`lang`](skills/lang/)                         |                                                                                                                   | Language defaults, testing conventions, and simplifying tools      |
 | [`make-it-so`](skills/make-it-so/)             |                                                                                                                   | Builds shaped work on its own, from pitch to a reviewed branch     |
 | [`me`](skills/me/)                             |                                                                                                                   | Personal information, such as my identity and online profiles      |
-| [`orient`](skills/orient/)                     |                                                                                                                   | Walks through unfamiliar work step by step, glossing jargon        |
 | [`pr-comments`](skills/pr-comments/)           | [`tstack/leaving-pr-comments`](https://github.com/t3dotgg/tstack/tree/main/skills/leaving-pr-comments)            | Sets attribution and content for PR comments posted on your behalf |
 | [`pr-create`](skills/pr-create/)               | [`tstack/file-pr`](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr)                                    | Creates PRs and writes or revises their titles and descriptions    |
 | [`pr-full`](skills/pr-full/)                   | [`tstack/full-stop`](https://github.com/t3dotgg/tstack/tree/main/skills/full-stop)                                | Owns a change from implementation through a merge-ready PR         |
@@ -20,7 +19,7 @@
 | [`skill-install`](skills/skill-install/)       |                                                                                                                   | Installs, updates, and removes skills in `~/.agents/skills`        |
 | [`skill-write`](skills/skill-write/)           |                                                                                                                   | Authors and organizes agent skills                                 |
 | [`spec`](skills/spec/)                         | [`mattpocock/domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) | Defines domain language and behavioral contracts                   |
-| [`teach`](skills/teach/)                       |                                                                                                                   | Teaches a topic interactively, from first principles               |
+| [`teach`](skills/teach/)                       |                                                                                                                   | Teaches a topic or walks through unfamiliar work, step by step     |
 | [`write-for-humans`](skills/write-for-humans/) |                                                                                                                   | Writes Markdown that people can scan                               |
 
 ## Settings
