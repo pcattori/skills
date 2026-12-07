@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render edits as numbered diff cards grouped by file, as HTML or Markdown.
+"""Render edits as numbered diff cards sorted by file, as HTML or Markdown.
 
 Reads a JSON array of edits on stdin, in display order:
 
@@ -15,7 +15,9 @@ An empty side always passes. If any check fails, nothing is written.
 
 Usage: diff.py [--start N] [--out FILE] [--format html|md] < edits.json
 
-Edits are numbered S1, S2, … from --start (default 1).
+Edits are numbered S1, S2, … from --start (default 1). Each card is titled
+"<Kind> › <label>", with the kind taken from the spec file name, and names
+the project that holds the spec directory. Markdown output links it to the file.
 Exits 1 and names each failing edit when a check fails.
 """
 
@@ -29,16 +31,26 @@ import os
 import re
 import subprocess
 import sys
-import urllib.parse
-from typing import cast
+from typing import NamedTuple, cast
 
 e = html.escape
 
 Edit = dict[str, str]
 Row = tuple[str, str]  # (" " | "-" | "+", line)
-Card = tuple[str, str, list[Row]]  # (number, label, rows)
-Group = tuple[str, str, list[Card]]  # (repo path, absolute path, cards)
+
+
+class Card(NamedTuple):
+    num: str
+    kind: str | None  # from the spec file name
+    label: str
+    rows: list[Row]
+    project: str
+    path: str
+
+
 Seg = tuple[str, list[str], list[str]]  # ("eq" | "chg", old tokens, new tokens)
+
+KINDS = {"glossary.md": "Glossary", "behavior.md": "Behavior", "limits.md": "Limit"}
 
 # Words and whitespace are separate tokens; so are , . ; so "checks" and
 # "checks," still match.
@@ -54,13 +66,11 @@ CSS = """<style>
   .patch .add, .patch .remove { background: color-mix(in srgb, var(--tone) 11%, var(--code-background)); }
   .patch .sign { color: var(--tone, var(--muted-foreground, var(--foreground))); font-weight: 700; }
   .patch ins, .patch del { background: color-mix(in srgb, var(--tone) 31%, transparent); border-radius: 2px; text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  h3.file { margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 17px; font-weight: 600; }
-  h3.file:first-of-type { margin-top: 4px; }
-  h3.file .pencil { margin-inline-end: 8px; }
-  h3.file a { color: var(--primary); text-decoration: none; }
-  h3.file a:hover { text-decoration: underline; }
   .edit { margin: 0 0 14px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
   .edit-label { display: flex; align-items: center; gap: 10px; padding: 7px 12px; background: var(--muted); border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+  .kind { color: var(--muted-foreground); font-weight: 500; }
+  .sep { margin: 0 6px; color: var(--muted-foreground); font-weight: 400; }
+  .project { margin-inline-start: auto; font: 500 12px var(--font-mono, monospace); color: var(--muted-foreground); white-space: nowrap; }
   .num { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: var(--foreground); color: var(--background); font: 600 12px/1 var(--font-sans); }
 </style>"""
 
@@ -158,18 +168,25 @@ def render_rows(rows: list[Row]) -> str:
     return "".join(out)
 
 
-def repo_path(path: str) -> str:
-    """Path relative to the enclosing Git repository, or the file name."""
+def project_name(path: str) -> str:
+    """The directory holding the file's spec directory, relative to the repository.
+
+    Use the repository's name when the spec directory is at its root.
+    """
+    project = os.path.realpath(os.path.dirname(path))
+    if os.path.basename(project) == "spec":
+        project = os.path.dirname(project)
     try:
         root = subprocess.run(
-            ["git", "-C", os.path.dirname(path), "rev-parse", "--show-toplevel"],
+            ["git", "-C", project, "rev-parse", "--show-toplevel"],
             check=True,
             capture_output=True,
             text=True,
         ).stdout.strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
-        return os.path.basename(path)
-    return os.path.relpath(path, root)
+        return os.path.basename(project)
+    root = os.path.realpath(root)
+    return os.path.basename(root) if project == root else os.path.relpath(project, root)
 
 
 def check(n: str, edit: Edit) -> str | None:
@@ -191,16 +208,17 @@ def check(n: str, edit: Edit) -> str | None:
     return None
 
 
-def build(edits: list[Edit], start: int) -> tuple[list[Group], list[str]]:
-    """Group edits by file in order of first appearance and number them from start."""
+def build(edits: list[Edit], start: int) -> tuple[list[Card], list[str]]:
+    """Sort edits by file in order of first appearance and number them from start."""
     by_file: dict[str, list[Edit]] = {}
     for edit in edits:
         by_file.setdefault(os.path.abspath(edit["file"]), []).append(edit)
-    groups: list[Group] = []
+    cards: list[Card] = []
     errors: list[str] = []
     n = start - 1
     for path, file_edits in by_file.items():
-        cards: list[Card] = []
+        project = project_name(path)
+        kind = KINDS.get(os.path.basename(path))
         for edit in file_edits:
             n += 1
             num = f"S{n}"
@@ -208,35 +226,34 @@ def build(edits: list[Edit], start: int) -> tuple[list[Group], list[str]]:
                 errors.append(err)
             old = edit.get("old", "").strip("\n")
             new = edit.get("new", "").strip("\n")
-            cards.append((num, edit["label"], line_rows(old, new)))
-        groups.append((repo_path(path), path, cards))
-    return groups, errors
+            rows = line_rows(old, new)
+            cards.append(Card(num, kind, edit["label"], rows, project, path))
+    return cards, errors
 
 
-def to_html(groups: list[Group]) -> str:
+def to_html(cards: list[Card]) -> str:
     out = ['<!doctype html><html><head><meta charset="utf-8">', CSS, "</head><body>"]
-    for path, abspath, cards in groups:
-        href = "file://" + urllib.parse.quote(abspath)
-        out.append(
-            f'<h3 class="file"><span class="pencil">✏️</span><a href="{href}">{e(path)}</a></h3>'
-        )
-        for n, label, rows in cards:
-            card = (
-                f'<section class="edit"><div class="edit-label"><span class="num">{n}</span>{e(label)}</div>'
-                f'<div class="patch">{render_rows(rows)}</div></section>'
-            )
-            out.append(card)
+    for card in cards:
+        sep = '<span class="sep">›</span>'
+        title = sep.join(e(part) for part in card.label.split(" › "))
+        if card.kind:
+            title = f'<span class="kind">{e(card.kind)}</span>{sep}{title}'
+        num = f'<span class="num">{card.num}</span>'
+        project = f'<span class="project">{e(card.project)}</span>'
+        head = f'<div class="edit-label">{num}<span>{title}</span>{project}</div>'
+        patch = f'<div class="patch">{render_rows(card.rows)}</div>'
+        out.append(f'<section class="edit">{head}{patch}</section>')
     out.append("</body></html>")
     return "\n".join(out)
 
 
-def to_md(groups: list[Group]) -> str:
+def to_md(cards: list[Card]) -> str:
     out: list[str] = []
-    for path, abspath, cards in groups:
-        out.append(f"### ✏️ [{path}](<{abspath}>)\n")
-        for n, label, rows in cards:
-            body = "\n".join(tag + text for tag, text in rows)
-            out.append(f"**{n}** — **{label}**\n\n```diff\n{body}\n```\n")
+    for card in cards:
+        body = "\n".join(tag + line for tag, line in card.rows)
+        title = f"{card.kind} › {card.label}" if card.kind else card.label
+        head = f"**{card.num}** — **{title}** · [{card.project}](<{card.path}>)"
+        out.append(f"{head}\n\n```diff\n{body}\n```\n")
     return "\n".join(out)
 
 
@@ -259,11 +276,11 @@ def main() -> int:
     _ = parser.add_argument("--format", choices=["html", "md"], default="html")
     args = parser.parse_args(namespace=Args())
 
-    groups, errors = build(cast("list[Edit]", json.load(sys.stdin)), args.start)
+    cards, errors = build(cast("list[Edit]", json.load(sys.stdin)), args.start)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    text = to_html(groups) if args.format == "html" else to_md(groups)
+    text = to_html(cards) if args.format == "html" else to_md(cards)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
             _ = f.write(text)

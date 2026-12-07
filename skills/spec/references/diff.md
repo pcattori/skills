@@ -2,8 +2,8 @@
 
 Render diffs with [diff.py](../scripts/diff.py) instead of writing diff HTML or
 Markdown by hand. Pass the edits as JSON on stdin, in display order. The script
-groups them by file, numbers them S1, S2, and so on across files, and
-highlights changed words.
+sorts them by file, numbers them S1, S2, and so on, titles each with its kind
+from the file name (`Behavior › …`), and highlights changed words.
 
 Number diffs continuing from the last ones you showed in the conversation,
 recorded or proposed: if the last was S3, pass `--start 4`.
@@ -11,7 +11,7 @@ recorded or proposed: if the last was S3, pass `--start 4`.
 ```sh
 python3 scripts/diff.py --start 4 --out /tmp/diff.html <<'EOF'
 [
-  {"file": "/repo/spec/behavior.md", "label": "Place an order — Order lines",
+  {"file": "/repo/spec/behavior.md", "label": "Place an order › Order lines",
    "check": "new",
    "old": "- **Placing an order requires at least one order line.**",
    "new": "- **Placing an order requires one to 50 order lines.**"},
@@ -25,7 +25,7 @@ EOF
 
 - **One item per term, rule, or limit:** a line diff of a whole file can pair
   unrelated blocks. Label a term by its name, a rule by its capability and a
-  short rule label (`Place an order — Order lines`), and a limit by a short
+  short rule label (`Place an order › Order lines`), and a limit by a short
   name.
 - **Exact text:** copy `old` and `new` exactly, including indentation. Leave
   `old` empty for an addition and `new` empty for a deletion.
