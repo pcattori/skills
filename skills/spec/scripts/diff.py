@@ -13,7 +13,9 @@ Reads a JSON array of edits on stdin, in display order:
 edits already made; "old" requires the old text to appear, for proposed edits.
 An empty side always passes. If any check fails, nothing is written.
 
-Usage: diff.py [--out FILE] [--format html|md] < edits.json
+Usage: diff.py [--start N] [--out FILE] [--format html|md] < edits.json
+
+Edits are numbered S1, S2, … from --start (default 1).
 Exits 1 and names each failing edit when a check fails.
 """
 
@@ -34,7 +36,7 @@ e = html.escape
 
 Edit = dict[str, str]
 Row = tuple[str, str]  # (" " | "-" | "+", line)
-Card = tuple[int, str, list[Row]]  # (number, label, rows)
+Card = tuple[str, str, list[Row]]  # (number, label, rows)
 Group = tuple[str, str, list[Card]]  # (repo path, absolute path, cards)
 Seg = tuple[str, list[str], list[str]]  # ("eq" | "chg", old tokens, new tokens)
 
@@ -170,12 +172,12 @@ def repo_path(path: str) -> str:
     return os.path.relpath(path, root)
 
 
-def check(n: int, edit: Edit) -> str | None:
+def check(n: str, edit: Edit) -> str | None:
     side = edit.get("check")
     if side is None:
         return None
     if side not in ("old", "new"):
-        return f'{n}. {edit["label"]}: "check" must be "old" or "new"'
+        return f'{n} {edit["label"]}: "check" must be "old" or "new"'
     text = edit.get(side, "").strip("\n")
     if not text:
         return None
@@ -183,29 +185,30 @@ def check(n: int, edit: Edit) -> str | None:
         with open(edit["file"], encoding="utf-8") as f:
             content = f.read()
     except OSError as err:
-        return f"{n}. {edit['label']}: {err}"
+        return f"{n} {edit['label']}: {err}"
     if text not in content:
-        return f"{n}. {edit['label']}: {side} text not found in {edit['file']}"
+        return f"{n} {edit['label']}: {side} text not found in {edit['file']}"
     return None
 
 
-def build(edits: list[Edit]) -> tuple[list[Group], list[str]]:
-    """Group edits by file in order of first appearance and number them."""
+def build(edits: list[Edit], start: int) -> tuple[list[Group], list[str]]:
+    """Group edits by file in order of first appearance and number them from start."""
     by_file: dict[str, list[Edit]] = {}
     for edit in edits:
         by_file.setdefault(os.path.abspath(edit["file"]), []).append(edit)
     groups: list[Group] = []
     errors: list[str] = []
-    n = 0
+    n = start - 1
     for path, file_edits in by_file.items():
         cards: list[Card] = []
         for edit in file_edits:
             n += 1
-            if err := check(n, edit):
+            num = f"S{n}"
+            if err := check(num, edit):
                 errors.append(err)
             old = edit.get("old", "").strip("\n")
             new = edit.get("new", "").strip("\n")
-            cards.append((n, edit["label"], line_rows(old, new)))
+            cards.append((num, edit["label"], line_rows(old, new)))
         groups.append((repo_path(path), path, cards))
     return groups, errors
 
@@ -233,11 +236,12 @@ def to_md(groups: list[Group]) -> str:
         out.append(f"### ✏️ [{path}](<{abspath}>)\n")
         for n, label, rows in cards:
             body = "\n".join(tag + text for tag, text in rows)
-            out.append(f"**{n}. {label}**\n\n```diff\n{body}\n```\n")
+            out.append(f"**{n}** — **{label}**\n\n```diff\n{body}\n```\n")
     return "\n".join(out)
 
 
 class Args(argparse.Namespace):
+    start: int = 1
     out: str | None = None
     format: str = "html"
 
@@ -247,12 +251,15 @@ def main() -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     _ = parser.add_argument(
+        "--start", type=int, default=1, help="number of the first edit (default 1)"
+    )
+    _ = parser.add_argument(
         "--out", help="write here and print the path, instead of stdout"
     )
     _ = parser.add_argument("--format", choices=["html", "md"], default="html")
     args = parser.parse_args(namespace=Args())
 
-    groups, errors = build(cast("list[Edit]", json.load(sys.stdin)))
+    groups, errors = build(cast("list[Edit]", json.load(sys.stdin)), args.start)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

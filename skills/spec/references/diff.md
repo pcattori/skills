@@ -2,10 +2,14 @@
 
 Render diffs with [diff.py](../scripts/diff.py) instead of writing diff HTML or
 Markdown by hand. Pass the edits as JSON on stdin, in display order. The script
-groups them by file, numbers them across files, and highlights changed words.
+groups them by file, numbers them S1, S2, and so on across files, and
+highlights changed words.
+
+Number diffs continuing from the last ones you showed in the conversation,
+recorded or proposed: if the last was S3, pass `--start 4`.
 
 ```sh
-python3 scripts/diff.py --out /tmp/diff.html <<'EOF'
+python3 scripts/diff.py --start 4 --out /tmp/diff.html <<'EOF'
 [
   {"file": "/repo/spec/behavior.md", "label": "Place an order — Order lines",
    "check": "new",
