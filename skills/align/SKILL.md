@@ -13,10 +13,11 @@ Map decisions as a **design tree**: each decision has **prerequisites**, the
 decisions and facts it needs. The **frontier** is every open decision whose
 prerequisites are settled: decisions answered, facts found. Ask the whole
 frontier in one round, then end your turn. Start a new round whenever the
-frontier grows: when the user answers, or when a lookup lands.
+frontier grows: when the user answers, or when a lookup lands, even if the user
+hasn't answered the last round yet.
 
-Number the questions and give a recommended answer for each. Phrase the question
-so "yes" accepts your recommendation.
+Number the questions, continuing from the last round, and give a recommended
+answer for each. Phrase the question so "yes" accepts your recommendation.
 
 ```markdown
 ❓ **Q1** — **<title>**: <question>
