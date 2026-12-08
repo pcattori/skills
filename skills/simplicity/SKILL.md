@@ -28,10 +28,12 @@ hard edge case is a reason to cut the case, not to grow the appetite.
 
 ## Ask "why can't we just…?"
 
-Before accepting a design, name the simplest alternative and ask what rules it
-out. "Why can't we just resubscribe to change a schedule, instead of adding an
-update call?" If a real requirement rules it out, keep the complexity and say
-which requirement it serves. If only a hypothetical does, take the simpler path.
+Before evaluating the solution, start from the core cases and known
+constraints. Use the pitch if there is one. What do you expect to be
+straightforward? What would be hard in any viable implementation? Where the
+solution is more complex than you expected, name a simpler alternative and ask
+what rules it out. Keep the extra complexity only if you can name the
+requirement or constraint it serves. Hypotheticals don't count.
 
 ## Fail loudly outside the appetite
 
