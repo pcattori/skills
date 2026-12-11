@@ -1,6 +1,6 @@
 ---
 name: pr-tend
-description: Address PR review feedback and monitor review and CI. Use when triaging or fixing review findings, tending a PR, or another workflow delegates PR follow-through.
+description: Address PR review feedback and monitor review and CI. Use when fixing review findings, tending a PR, or another workflow delegates PR follow-through.
 ---
 
 # Tend a PR
